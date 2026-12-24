@@ -183,7 +183,7 @@ body.alarming .app{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .m-normal .hero-i .plate{font-size:16px;padding:5px 9px 4px;border-radius:9px}
 .m-normal .hero-i b{font-size:14px}
 .m-normal .hero-s{font-size:12.5px}
-.m-normal .hero-tag{font-size:12px}
+.m-normal .hero-tag{font-size:12px;white-space:normal;border-radius:10px}
 .m-normal .hero-next{padding:0 13px 4px}
 .m-normal .hero-next button{gap:7px;min-height:40px;grid-template-columns:minmax(0,1fr) auto}
 .m-normal .hero-next .plate{justify-self:start}
@@ -371,6 +371,7 @@ details.pick[open] summary::after{content:"접기"}
 
 .note{border-radius:18px;padding:13px 15px;background:var(--warn-soft);color:var(--note-ink);font-size:14.5px;font-weight:600;line-height:1.5}
 .note b{font-weight:900}
+.livenote{appearance:none;border:0;width:100%;text-align:left}
 .empty{text-align:center;padding:18px 6px;color:var(--muted);font-weight:600}
 .empty b{display:block;color:var(--ink);font-size:18px;font-weight:900;margin-bottom:4px}
 
@@ -544,7 +545,7 @@ body.mapping{overflow:hidden}
    정류장·노선: 국토교통부 TAGO에서 받은 실제 데이터 (2026-10-26)
    시간표: 삼포교통(주) 2024.1.1 (집 앞 정류장 시간)
 ====================================================== */
-const APP_VER = "2.8";
+const APP_VER = "2.9";
 const APP_NAME = "버스친구";
 const LOGO = "data:image/png;base64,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";
 const ALERTS = [30, 25, 20, 15, 10, 5, 3];
@@ -716,12 +717,13 @@ function status(leftMin, walk){
 
 /* ===================== 실시간 버스 (국토교통부 TAGO) =====================
    설정에서 공공데이터포털 서비스키를 넣으면 켜져요. 없거나 실패하면 시간표로 안내해요. */
-const LIVE = { on:false, arr:{}, bus:{}, err:"", busy:false, lastOk:0, failAt:0, t:0, map:{} };
+const LIVE = { on:false, arr:{}, bus:{}, err:"", busy:false, lastOk:0, failAt:0, t:0, map:{}, tries:0, since:Date.now() };
 const fresh = x => !!x && Date.now() - x.at < 120000;
 const normArr = x => ({ routeid:String(x.routeid), routeno:String(x.routeno), arrtime:+x.arrtime, arrprevstationcnt:+x.arrprevstationcnt });
 function liveLog(t){ S.liveLog.push(new Date().toLocaleTimeString("ko-KR") + "  " + t); if (S.liveLog.length > 60) S.liveLog.shift(); }
 const CITY_DEFAULT = CITY;
-async function tago(svc, op, params){
+const tago = (svc, op, params) => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error("응답 시간 초과")), 9000); tagoCall(svc, op, params).then(x => { clearTimeout(t); res(x); }, e => { clearTimeout(t); rej(e); }); });
+async function tagoCall(svc, op, params){
   const qs = new URLSearchParams(Object.assign({ _type:"xml", numOfRows:"500", pageNo:"1" }, params));
   let url;
   if (SET.proxy) url = SET.proxy.replace(/\/$/, "") + "/" + svc + "/" + op + "?" + qs;
@@ -760,10 +762,10 @@ async function liveInit(){
     const T0 = Date.now(), L0 = list.map(normArr); trackArr("SAB1151", L0, T0);
     LIVE.arr.SAB1151 = { at:T0, list:L0 };
     liveLog("연결 성공 · 지금 삼정그린코아로 오는 버스 " + list.length + "대");
-    LIVE.on = true; LIVE.lastOk = Date.now();
+    LIVE.on = true; LIVE.lastOk = Date.now(); LIVE.tries = 0;
     return true;
   } catch (e) {
-    LIVE.on = false; LIVE.err = e.message || String(e); liveLog("실패: " + LIVE.err); return false;
+    LIVE.on = false; LIVE.err = e.message || String(e); LIVE.failAt = Date.now(); LIVE.tries++; liveLog("실패: " + LIVE.err); return false;
   } finally { LIVE.busy = false; }
 }
 /* ---------- 도착 시간 계산 (2.8) ----------
@@ -817,13 +819,23 @@ function trackArr(n, list, T){
       let bi = -1;
       old.forEach((t, i) => { if (used.has(i)) return; const dp = t.P - x.arrprevstationcnt; if (dp >= 0 && dp <= 3 && (bi < 0 || dp < old[bi].P - x.arrprevstationcnt)) bi = i; });
       const t = bi >= 0 ? old[bi] : null; if (t) used.add(bi);
-      const eta = t && t.A === x.arrtime && t.P === x.arrprevstationcnt ? t.eta
-        : T - (t && prevAt && T - prevAt < 90000 ? (T - prevAt) / 2 : 0) + x.arrtime * 1000;
-      return { P:x.arrprevstationcnt, A:x.arrtime, eta:Math.round(eta), no:x.routeno };
+      const t0 = t && t.t0 && t.A === x.arrtime && t.P === x.arrprevstationcnt ? t.t0 : Math.round(T - (t && prevAt && T - prevAt < 90000 ? (T - prevAt) / 2 : 0));
+      return { P:x.arrprevstationcnt, A:x.arrtime, t0, eta:t0 + x.arrtime * 1000, no:x.routeno };
     });
   });
 }
 
+/* API 도착 예정이 실제보다 늘 늦거나 빠르면 그 비율을 배워서 고쳐요 (노선별, 1 = 그대로) */
+const KAPI = store.get("busapp.kapi", {}), ASAMP = {};
+const apiK = r => { const q = KAPI[r.id] || { t:0, o:0 }; return Math.max(.4, Math.min(1.5, (q.t + 600) / (q.o + 600))); };
+function learnApi(r, k, at){
+  const key = k + "|" + r.id, l = (ASAMP[key] || []).filter(x => at - x.t0 > 90000 && at - x.t0 < 25 * 60000 && x.A >= 90); delete ASAMP[key];
+  if (!l.length) return;
+  const q = KAPI[r.id] = KAPI[r.id] || { t:0, o:0 }, w = 600 / l.reduce((a, x) => a + x.A, 0);   // 버스 한 대 = 10분치 무게
+  l.forEach(x => { q.t += (at - x.t0) / 1000 * w; q.o += x.A * w; });
+  if (q.o > 3600){ q.t *= 3600 / q.o; q.o = 3600; }
+  store.set("busapp.kapi", KAPI);
+}
 /* 버스 한 대씩 따라가기 + 실제 속도 배우기 + 예상이 맞았는지 기록 */
 const VEH = {}, PRED = {};
 const PACE = store.get("busapp.pace", {});
@@ -838,7 +850,7 @@ function trackBuses(rid, list, T){
     if (v) ROUTES.filter(r => r.rid[0] === rid).forEach(r => {
       const p0 = busPos(r, v), p1 = busPos(r, b); if (p0 == null || p1 == null || p1 < p0) return;
       const hi = homeIdx(r), dt = gap / 1000, doff = (offAt(r, p1) - offAt(r, p0)) * 60;
-      if (p0 < hi && p1 >= hi && gap < 150000) noteAcc(r, k, T - gap / 2);
+      if (p0 < hi && p1 >= hi && gap < 150000){ learnApi(r, k, T - gap / 2); noteAcc(r, k, T - gap / 2); }
       if (p0 < r.gate + .5 || p1 > r.seq.length - 1.4) return;
       if (dt < 5 || dt > 600 || doff > dt * 3 + 60 || (doff < 1 && (dt > 90 || T - v.at > 120000))) return;
       const q = PACE[r.id] = PACE[r.id] || { t:0, o:0 }; q.t += dt; q.o += doff;
@@ -863,7 +875,7 @@ function upcoming(r, idx, count){
   const now = Date.now(), n = r.seq[idx][0], my = r.seq[idx][2], g = r.gate;
   const runs = runsAt(r, idx, 99, 45 * 60000); runs.forEach(x => { x.ms = x.depMs; x.live = null; });
   if (LIVE.on){
-    if (NEED){ NEED.nodes.add(n); if (idx >= g) NEED.routes.add(r.rid[0]); }
+    if (NEED){ if (idx > g) NEED.nodes.add(n); NEED.routes.add(r.rid[0]); }
     const B = fresh(LIVE.bus[r.rid[0]]) ? LIVE.bus[r.rid[0]] : null, cars = [], sp = pace(r);
     const span = (p, q) => (offAt(r, q) - offAt(r, p)) * 60000;          // 시간표 기준 소요 (ms)
     const gateDep = x => x.depMs - span(g, idx);
@@ -890,8 +902,14 @@ function upcoming(r, idx, count){
     });
     run.sort((a, b) => b.p - a.p).forEach(c => {
       const rem = span(c.p, idx), lo = now + rem * .45;
-      let ms = c.at != null ? c.at + rem * sp - 15000 : null;
-      if (c.t){ const t = Math.min(Math.max(c.t.eta, lo), now + rem * 1.9 + 150000); ms = ms == null ? t * .5 + (now + rem * sp) * .5 : ms * .6 + t * .4; }
+      const gps = c.at != null ? c.at + rem * sp - 15000 : null;           // 버스 위치 API
+      let ms = gps;
+      if (c.t){                                                             // 도착 예정 API (우선)
+        const old = c.ord != null ? Math.max(0, c.ord - (my - c.t.P)) : 0;  // 도착 예정이 위치보다 몇 정거장 뒤처졌는지
+        const api = Math.min(Math.max(c.t.t0 + c.t.A * 1000 * apiK(r), lo), now + rem * 2.6 + 240000);
+        ms = gps == null ? api : old ? api * .2 + gps * .8 : api * .65 + gps * .35;
+        if (c.b && idx === homeIdx(r)){ const k = c.b.key + "|" + r.id, l = ASAMP[k] = ASAMP[k] || []; if (!old && !l.some(x => x.t0 === c.t.t0)) l.push({ t0:c.t.t0, A:c.t.A }); if (l.length > 40) l.shift(); }
+      }
       ms = Math.round(Math.max(ms, lo));
       const soon = idx - c.p <= 1 || (c.t && c.t.P <= 1) || ms - now < 60000;
       const prev = Math.max(1, Math.ceil(idx - c.p - .05)), live = { etaMs:ms, prev, no:c.no, soon, wait:false, stop:STOPS[r.seq[Math.floor(c.p)][0]].name };
@@ -915,7 +933,9 @@ function upcoming(r, idx, count){
   return out.slice(0, count || 4);
 }
 /* 화면용: 실시간이면 live, 연결은 됐는데 오는 버스가 없으면 { none } */
-const liveOf = x => x && x.live ? x.live : LIVE.on && x && fresh(LIVE.arr[x.stop]) ? { none:true } : null;
+const liveOf = x => x && x.live ? x.live : LIVE.on && x && (fresh(LIVE.arr[x.stop]) || fresh(LIVE.bus[x.r.rid[0]])) ? { none:true } : null;
+/* 실시간이 아닐 때 왜 시간표인지 */
+const ttWhy = x => !LIVE.on || !liveOf(x) ? (canLive() ? "시간표 (실시간 연결 중)" : "시간표 기준") : x.depMs - (offAt(x.r, x.idx) - offAt(x.r, x.r.gate)) * 60000 > Date.now() ? "아직 출발 전 · 시간표" : "실시간에 안 잡힌 버스 · 시간표";
 const liveTag = lv => !lv ? "" : lv.wait && !lv.prev ? "정류장에 와 있어요" + (lv.late ? " · 곧 출발" : "") : lv.wait ? lv.stop + (lv.late ? "에서 곧 출발" : "에서 출발 대기") : lv.soon ? "실시간 · 곧 도착" : "실시간 · " + lv.prev + "정거장 전";
 /* 우리 노선이 아닌 버스: TAGO 값만으로 */
 function etaFor(n, rid){
@@ -924,6 +944,17 @@ function etaFor(n, rid){
 }
 /* 다음 조회까지 간격: 10분 안에 오는 버스가 있으면 15초, 아니면 30초 */
 const pollGap = () => (MAP.open && MAP.sel) || nearLive ? 15000 : 30000;
+const canLive = () => !PREVIEW && !!(tagoKey() || SET.proxy);
+const overUse = () => /LIMITED|EXCEEDS/i.test(LIVE.err || "");
+/* 연결이 안 됐으면 5초 → 10초 → 20초 → 30초마다 다시 시도 (키 오류·횟수 초과는 10분마다) */
+function reconnect(now){
+  if (LIVE.on || LIVE.busy || document.hidden || !canLive()) return;
+  const gap = overUse() || /SERVICE_KEY|NOT_REGISTERED/i.test(LIVE.err || "") ? 600000 : Math.min(30000, 5000 * Math.pow(2, Math.max(0, LIVE.tries - 1)));
+  if (now || Date.now() - LIVE.failAt > gap) liveInit().then(ok => { if (ok) lastLive = 0; render(); });
+}
+/* 실시간이 끊겨서 시간표로 보여주는 중인지 */
+const liveDown = () => canLive() && Date.now() - LIVE.since > 9000 && (!LIVE.on || Date.now() - LIVE.lastOk > 100000);
+const liveNote = () => !liveDown() ? "" : '<button class="note livenote" data-act="refresh"><b>실시간 연결이 끊겼어요.</b> ' + (overUse() ? '오늘 쓸 수 있는 조회 횟수를 다 썼어요. ' : '') + '지금 보이는 건 시간표 시간이에요. 자동으로 다시 연결하고 있어요.</button>';
 function liveBuses(r){
   if (!LIVE.on) return null;
   const id = r.rid[0]; if (NEED) NEED.routes.add(id);
@@ -935,19 +966,20 @@ async function liveRefresh(){
   if (!nodes.length && !routes.length) return;
   LIVE.busy = true;
   try {
-    await Promise.all(nodes.map(async n => {
+    const errs = [], jobs = nodes.map(async n => {
       const list = await tago("ArvlInfoInqireService", "getSttnAcctoArvlPrearngeInfoList", { cityCode:CITY, nodeId:n, numOfRows:"50" });
       const T = Date.now(), L = list.map(normArr);
       trackArr(n, L, T);
       LIVE.arr[n] = { at:T, list:L };
     }).concat(routes.map(async id => {
-      let list;
-      try { list = await tago("BusLcInfoInqireService", "getRouteAcctoBusLcList", { cityCode:CITY, routeId:id, numOfRows:"50" }); }
-      catch (e) { liveLog("버스 위치 실패(" + id + "): " + (e.message || e)); if (/LIMITED|EXCEEDS/i.test(e.message || "")) throw e; return; }
+      const list = await tago("BusLcInfoInqireService", "getRouteAcctoBusLcList", { cityCode:CITY, routeId:id, numOfRows:"50" });
       const TB = Date.now(), LB = list.map(x => ({ nodeord:+x.nodeord, nodenm:x.nodenm, nodeid:x.nodeid, vehicleno:x.vehicleno, lat:+x.gpslati || 0, lng:+x.gpslong || 0 }));
       trackBuses(id, LB, TB);
       LIVE.bus[id] = { at:TB, list:LB };
-    })));
+    }));
+    await Promise.all(jobs.map(j => j.catch(e => { errs.push(e); })));
+    if (errs.length) liveLog("일부 실패 " + errs.length + "/" + jobs.length + ": " + (errs[0].message || errs[0]));
+    if (errs.length === jobs.length || errs.some(e => /LIMITED|EXCEEDS/i.test(e.message || ""))) throw errs.find(e => /LIMITED|EXCEEDS/i.test(e.message || "")) || errs[0];
     LIVE.lastOk = Date.now(); LIVE.err = ""; saveTrk();
   } catch (e) { LIVE.err = e.message || String(e); LIVE.failAt = Date.now(); if (/LIMITED|EXCEEDS/i.test(LIVE.err)) LIVE.hold = Date.now() + 10 * 60000; liveLog("갱신 실패: " + LIVE.err); }
   LIVE.busy = false;
@@ -1139,7 +1171,7 @@ function busCard(o){
   if (on && live) alarmEta(key, target);
   const stopName = o.stopName || stopLabel(run.stop), busNo = live && live.no ? live.no : run.no, which = busWhich(run);
   const srcTag = live ? kindTag(liveTag(live), live.wait ? "tt" : "live")
-    : (LIVE.on ? kindTag(o.live && o.live.none ? "다가오는 버스 없음 · 시간표" : "시간표 기준", "tt") : "");
+    : kindTag(ttWhy(run), "tt");
   const running = live && (!live.wait || live.late);
   const timeB = running ? ampm(msToMin(target)) + ' <span class="num">' + hhmm(msToMin(target)) + '</span>'
     : (run.exact ? '' : '약 ') + (run.depMin >= 1440 ? '내일 ' : '') + ampm(run.depMin) + ' <span class="num">' + hhmm(run.depMin) + '</span>';
@@ -1302,7 +1334,7 @@ function hero(cls, icn, title, sub, list, foot){
   if (!a) return '<section class="card hero' + cls + '"><div class="hero-b">' + head + '<span class="hero-s">시간표가 없어요</span></div></section>';
   const dat = o => 'data-act="' + o.act + '" data-v="' + o.v + '"' + (o.sel ? ' data-sel="' + o.sel + '"' : '');
   const lv = a.x.live, tmr = a.x.depMin >= 1440 && !lv && a.x.ms - Date.now() > 7200000;
-  const tag = lv ? '<span class="hero-tag' + (lv.wait ? '' : ' on') + '">' + esc(liveTag(lv)) + '</span>' : '<span class="hero-tag">' + (tmr ? '오늘 버스는 끝났어요' : '시간표 기준') + '</span>';
+  const tag = lv ? '<span class="hero-tag' + (lv.wait ? '' : ' on') + '">' + esc(liveTag(lv)) + '</span>' : '<span class="hero-tag">' + (tmr ? '오늘 버스는 끝났어요' : ttWhy(a.x)) + '</span>';
   return '<section class="card hero' + cls + '"><button class="hero-b" ' + dat(a) + '>' + head +
     '<span class="hero-n">' + (tmr ? '<span class="w">내일 ' + ampm(a.x.depMin) + ' ' + hhmm(a.x.depMin) + '</span>' : cd(a.x.ms, "ring")) + '</span>' +
     '<span class="hero-i"><span class="plate">' + esc(a.x.no) + '<small>번</small></span><b>' + (tmr ? '첫차예요' : esc(busWhich(a.x))) + '</b></span>' +
@@ -1319,7 +1351,7 @@ function viewMain(){
   const b = goBasis(), opts = homeOptions(b, b.src !== "gps");
   const go = opts.map(q => q.runs[0] && { x:q.runs[0], act:"gofrom", v:q.r.id, label:STOPS[q.stop].name + " · " + q.ride + "분", sub:STOPS[q.stop].name + "에서 타요 · 집까지 " + q.ride + "분" }).filter(Boolean).sort((p, q) => p.x.ms - q.x.ms);
   const from = b.src === "gps" ? "내 위치 근처에서 타요" : b.name + "에서 탈 때";
-  o += '<div class="heroes">' + hero(" hero--hi", "bus", "읍 나가는 버스", "집 앞에서 탈 때", eup) +
+  o += liveNote() + '<div class="heroes">' + hero(" hero--hi", "bus", "읍 나가는 버스", "집 앞에서 탈 때", eup) +
     hero("", "home", "집 들어가는 버스", from, go, '<button class="hero-from" data-act="pickfrom">' + svg("pin", 2.2) + '타는 곳 바꾸기</button>') + '</div>';
   const n111 = nextFromHome("r111s");
   const qa = (v, icn, t, s) => '<button class="qa qa--row" data-act="go" data-v="' + v + '"><span class="ic">' + svg(icn) + '</span><span class="qa-x"><b>' + t + '</b><span>' + s + '</span></span></button>';
@@ -1332,7 +1364,7 @@ function viewMain(){
 function outView(rid, title, others){
   const r = R(rid), hi = homeIdx(r), runs = upcoming(r, hi, 4), run = runs[0];
   if (!run) return '<section class="card empty"><b>시간표가 없어요</b></section>';
-  let o = '';
+  let o = liveNote();
   const lv = liveOf(run), H = HOME_STOPS[r.home];
   const last = r.seq.length - 1;
   const arrive = '<b>' + stopLabel(r.seq[last][0]) + '</b><small>약 ' + tl((lv && lv.etaMs ? msToMin(lv.etaMs) : run.homeMin) + r.seq[last][1]) + ' 도착</small>';
@@ -1399,6 +1431,7 @@ function viewHome(){
     '<div class="loc-meta">정류장 번호 ' + st0.no + ' · 여기서 약 ' + fmtDist(sel.d) + ' · 걸어서 ' + walk + '분쯤</div>' +
     '<div class="loc-act"><button class="btn btn--pri" data-act="map" data-stop="' + sel.stop + '" data-rid="' + sel.r.id + '" data-from="' + sel.idx + '" data-to="' + homeIdx(sel.r) + '">' + svg("walk") + '지도로 길찾기</button><button class="btn" data-act="locate">' + svg("re") + '다시 조회</button></div></section>';
   if (opts.length > 1) o += '<div class="pills" role="group">' + opts.map(x => '<button class="pill" data-act="homesel" data-v="' + x.r.id + '" aria-pressed="' + (x === sel) + '">' + x.r.no + '번<small>' + x.label + '</small></button>').join("") + '</div>';
+  o += liveNote();
   const run = sel.runs[0], lv = liveOf(run);
   const homeTxt = sel.r.home === "SAB1152" ? "길 건너가 집" : "집 앞";
   if (run){
@@ -1505,7 +1538,7 @@ function viewSettings(){
 
   // 실시간 버스
   const builtIn = bk(BUILD.tago) && !SET.tagoKey;
-  o += '<section class="card set"><div class="card-h"><h2>실시간 버스</h2><span>' + (LIVE.on ? '연결됨' : PREVIEW ? '미리보기에선 꺼짐' : (tagoKey() || SET.proxy ? '연결 안 됨' : '꺼짐')) + '</span></div>';
+  o += '<section class="card set"><div class="card-h"><h2>실시간 버스</h2><span>' + (LIVE.on && !liveDown() ? '연결됨' : PREVIEW ? '미리보기에선 꺼짐' : (tagoKey() || SET.proxy ? '연결 안 됨' : '꺼짐')) + '</span></div>';
   if (PREVIEW){
     o += '<div class="note"><b>Claude 미리보기에서는 실시간 연결이 막혀 있어요.</b> 보안상 이 화면에서는 외부 API를 부를 수 없어서 키가 맞아도 "연결 실패"가 떠요. 설치 앱(APK)에서는 정상으로 연결돼요.</div>';
   } else {
@@ -2006,7 +2039,7 @@ function tick(){
     const C = 2 * Math.PI * 95, f = Math.min(Math.max(+el.dataset.ring - now, 0), 3600000) / 3600000;
     el.setAttribute("stroke-dashoffset", (C * (1 - f)).toFixed(1));
   });
-  checkAlarm();
+  checkAlarm(); reconnect();
   if (S.view === "main" && !(new Date().getSeconds() % 30)) quietLocate();
   if (LIVE.on && now - lastLive > pollGap() && (MAP.open || S.alarm || ["main", "eup", "sam", "gohome", "alerts"].includes(S.view))){ lastLive = now; liveRefresh(); }
 }
@@ -2070,7 +2103,7 @@ document.addEventListener("click", e => {
   else if (a === "eupsel"){ S.eupSel = v; S.tlOpen = false; render(true); window.scrollTo({ top:0, behavior:"smooth" }); }
   else if (a === "homesel"){ S.homeSel = v; S.tlOpen = false; render(); }
   else if (a === "locate") locate();
-  else if (a === "refresh"){ if (LIVE.on){ lastLive = Date.now(); liveRefresh(); render(); } }
+  else if (a === "refresh"){ if (!LIVE.on) reconnect(true); else { lastLive = Date.now(); liveRefresh(); render(); } }
   else if (a === "place"){ const p = PLACES[+v]; S.pos = { lat:p.lat, lng:p.lng, src:"pick", name:p.name }; keepFrom(); render(true); window.scrollTo(0, 0); }
   else if (a === "stopplace"){ const s = STOPS[v]; S.pos = { lat:s.lat, lng:s.lng, src:"pick", name:s.name }; keepFrom(); render(true); window.scrollTo(0, 0); }
   else if (a === "route") openExternal(el.dataset.url);
@@ -2113,7 +2146,7 @@ function onHide(){ S.hiddenAt = Date.now(); }
 function onShow(){
   if (S.hiddenAt && !S.extNav && Date.now() - S.hiddenAt > 60000 && S.view === "gohome") resetHome();
   S.extNav = false; S.hiddenAt = 0;
-  render(); if (S.alarm) wakeOn(); lastLive = 0; quietLocate();
+  LIVE.since = Date.now(); render(); if (S.alarm) wakeOn(); lastLive = 0; reconnect(true); quietLocate();
 }
 document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details.pick")) S.pickOpen = e.target.open; }, true);
 document.addEventListener("visibilitychange", () => { if (document.hidden) onHide(); else onShow(); });
