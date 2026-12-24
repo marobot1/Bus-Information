@@ -126,6 +126,73 @@ body.alarming .app{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .m-easy .sb-no{font-size:27px}
 .m-easy .sb-t1{font-size:19px}
 
+/* 홈 화면 큰 카드 */
+.heroes{display:grid;gap:14px}
+.m-normal .heroes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero,.m-easy .hero{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.hero-b{appearance:none;border:0;background:none;width:100%;text-align:left;padding:16px 18px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;transition:transform .18s var(--ease)}
+.hero-b:active{transform:scale(.985)}
+.hero-h{display:flex;align-items:center;gap:11px;min-width:0;grid-column:1}
+.hero-h .ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue)}
+.hero-h .ic svg{width:24px;height:24px}
+.hero-tt{display:flex;flex-direction:column;min-width:0}
+.hero-tt b{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.hero-tt small{overflow-wrap:anywhere;font-size:14px;font-weight:600;color:var(--muted);line-height:1.35}
+.hero-go{grid-column:2;grid-row:1;align-self:start;font-size:13.5px;font-weight:800;color:var(--link);padding:7px 11px;border-radius:11px;background:var(--blue-soft);white-space:nowrap}
+.hero-n{grid-column:1/-1;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:600;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.hero-n .n{font-size:54px}
+.hero-n .u{font-family:var(--f-body);font-size:23px;font-weight:800;margin:0 7px 0 2px}
+.hero-n .w{font-family:var(--f-body);font-size:38px;font-weight:900;letter-spacing:-.03em}
+.hero-i{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero-i b{font-size:19px;font-weight:900}
+.hero-s{grid-column:1/-1;display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;font-size:15px;font-weight:600;color:var(--muted)}
+.hero-tag{padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:13.5px;font-weight:900;white-space:nowrap}
+.hero-tag.on{background:var(--ok-soft);color:var(--ok)}
+.hero-next{list-style:none;margin:0;padding:2px 18px 6px;border-top:1px solid var(--line)}
+.hero-next li+li{border-top:1px solid var(--line)}
+.hero-next button{appearance:none;border:0;background:none;width:100%;min-height:46px;padding:6px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left}
+.nx-l{font-size:14.5px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-t{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-from{appearance:none;border:0;border-top:1px solid var(--line);background:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;color:var(--link);font-size:15px;font-weight:800}
+.hero-from svg{width:17px;height:17px}
+.hero--hi{background:var(--grad);color:var(--on-grad);box-shadow:0 18px 30px -14px rgba(47,98,245,.6)}
+.hero--hi .ic,.hero--hi .hero-go{background:rgba(255,255,255,.2);color:var(--on-grad)}
+.hero--hi .hero-tt small,.hero--hi .hero-s,.hero--hi .nx-l{color:rgba(255,255,255,.88)}
+.hero--hi .hero-tag{background:rgba(255,255,255,.2);color:var(--on-grad)}
+.hero--hi .hero-tag.on{background:#fff;color:#0E8752}
+.hero--hi .plate{background:#fff;color:#2456E8}
+.hero--hi .hero-next,.hero--hi .hero-next li+li{border-color:rgba(255,255,255,.24)}
+.fv .plate small{color:inherit;font-size:.6em}
+.qas.qas--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qa.qa--row{flex-direction:row;align-items:center;gap:10px}
+.qa-x{display:flex;flex-direction:column;min-width:0;gap:1px}
+.qa .qa-x b{font-size:15px}
+.m-easy .qa .qa-x b{font-size:16.5px}
+.m-easy .qa .qa-x span{font-size:14px}
+.m-normal .hero-b{padding:14px 13px 10px;gap:7px;align-content:start;flex:1}
+.m-normal .hero-h{grid-column:1/-1;gap:8px}
+.m-normal .hero-h .ic{width:32px;height:32px;border-radius:11px}
+.m-normal .hero-h .ic svg{width:19px;height:19px}
+.m-normal .hero-tt b{font-size:15.5px}
+.m-normal .hero-tt small{font-size:12px}
+.m-normal .hero-go{display:none}
+.m-normal .hero-n .n{font-size:35px}
+.m-normal .hero-n .u{font-size:15px;margin-right:4px}
+.m-normal .hero-n .w{font-size:22px}
+.m-normal .hero-i{gap:7px}
+.m-normal .hero-i .plate{font-size:16px;padding:5px 9px 4px;border-radius:9px}
+.m-normal .hero-i b{font-size:14px}
+.m-normal .hero-s{font-size:12.5px}
+.m-normal .hero-tag{font-size:12px}
+.m-normal .hero-next{padding:0 13px 4px}
+.m-normal .hero-next button{gap:7px;min-height:40px;grid-template-columns:minmax(0,1fr) auto}
+.m-normal .hero-next .plate{justify-self:start}
+.m-normal .nx-l{display:none}
+.m-normal .nx-t{font-size:14px}
+.m-normal .hero-from{font-size:13px;min-height:40px}
+@media (max-width:360px){.hero-n .n{font-size:46px}.hero-n .u{font-size:20px}.m-normal .hero-n .n{font-size:29px}.m-normal .hero-n .u{font-size:13px}}
+
+
 /* tiles (easy) */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tile{appearance:none;border:0;text-align:left;min-height:178px;border-radius:26px;padding:18px 16px 16px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-width:0;transition:transform .18s var(--ease)}
@@ -477,7 +544,7 @@ body.mapping{overflow:hidden}
    정류장·노선: 국토교통부 TAGO에서 받은 실제 데이터 (2026-10-26)
    시간표: 삼포교통(주) 2024.1.1 (집 앞 정류장 시간)
 ====================================================== */
-const APP_VER = "2.7";
+const APP_VER = "2.8";
 const APP_NAME = "버스친구";
 const LOGO = "data:image/png;base64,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";
 const ALERTS = [30, 25, 20, 15, 10, 5, 3];
@@ -603,11 +670,11 @@ const cd = (ms, mode) => { const so = SOON.has(ms); return '<span data-cd="' + m
 
 /* ---------- 시간표 계산 ---------- */
 const homeIdx = r => r.seq.findIndex(s => s[0] === r.home);
-function runsAt(r, idx, count){
+function runsAt(r, idx, count, back){
   const now = Date.now(), m0 = midnight(), off = r.seq[idx][1], out = [];
   for (let day = 0; day <= 1; day++) for (const x of r.times.map(norm)){
     const homeMin = day * 1440 + hm(x.t), depMin = homeMin + off, depMs = m0 + depMin * 60000;
-    if (depMs >= now - 30000) out.push({ r, idx, stop:r.seq[idx][0], homeMin, depMin, depMs, no:x.no || r.no, exact: !!r.seq[idx][3] });
+    if (depMs >= now - (back || 30000)) out.push({ r, idx, stop:r.seq[idx][0], homeMin, depMin, depMs, no:x.no || r.no, exact: !!r.seq[idx][3] });
   }
   return out.sort((a, b) => a.depMs - b.depMs).slice(0, count || 4);
 }
@@ -618,24 +685,24 @@ function dist(a, b, c, d){
 }
 const walkMinOf = m => Math.ceil(m / 55) + 1;
 const fmtDist = m => m < 1000 ? Math.round(m / 10) * 10 + "m" : (m / 1000).toFixed(1) + "km";
-function homeOptions(pos){
+function homeOptions(pos, any){
   const now = Date.now(), out = [];
   for (const r of ROUTES){
     const hi = homeIdx(r); if (hi <= 0) continue;
     // 가장 가까운 정류장 근처(+250m)에서 걷기+버스 시간이 가장 짧은 곳
     const cand = [];
-    for (let i = 0; i < hi; i++){ const st = STOPS[r.seq[i][0]]; cand.push({ i, d:dist(pos.lat, pos.lng, st.lat, st.lng) }); }
+    for (let i = r.gate; i < hi; i++){ const st = STOPS[r.seq[i][0]]; cand.push({ i, d:dist(pos.lat, pos.lng, st.lat, st.lng) }); }
     const dmin = Math.min(...cand.map(c => c.d));
     const best = cand.filter(c => c.d <= dmin + 250).sort((x, y) => (walkMinOf(x.d) - r.seq[x.i][1]) - (walkMinOf(y.d) - r.seq[y.i][1]) || x.d - y.d)[0];
-    const walk = walkMinOf(best.d), runs = runsAt(r, best.i, 6);
-    const ok = runs.filter(x => x.depMs - now >= (walk - 1) * 60000);
+    const walk = walkMinOf(best.d), runs = upcoming(r, best.i, 6);
+    const ok = any ? runs : runs.filter(x => x.ms - now >= (walk - 1) * 60000);
     const ride = Math.max(1, -r.seq[best.i][1]), fast = ride <= 12;
     out.push({ r, idx:best.i, stop:r.seq[best.i][0], d:best.d, walk, runs: ok.length ? ok : runs, ride,
       label: fast ? "바로 가는 버스" : r.id === "r111e" ? "삼천포에서 오는 버스" : "돌아서 가는 버스",
       k: fast ? "fast" : r.id === "r111e" ? "sea" : "slow" });
   }
   const minD = Math.min(...out.map(o => o.d));
-  const arr = o => o.runs[0] ? o.runs[0].homeMin : 1e9;
+  const arr = o => o.runs[0] ? o.runs[0].ms / 60000 + o.ride : 1e9;
   return out.filter(o => o.d <= 800 || o.d === minD)
     .sort((a, b) => Math.abs(a.d - b.d) <= 150 ? (arr(a) - arr(b)) || a.d - b.d : a.d - b.d);
 }
@@ -699,12 +766,45 @@ async function liveInit(){
     LIVE.on = false; LIVE.err = e.message || String(e); liveLog("실패: " + LIVE.err); return false;
   } finally { LIVE.busy = false; }
 }
-/* ---------- 실시간 도착 시간 다듬기 ----------
-   ① TAGO 도착 예정 값은 버스가 정류장을 지날 때만 새로 계산돼서, 그 사이엔 같은 값이 계속 와요.
-      → 같은 값이 오면 처음 받은 때를 기준으로 계속 줄여요 (탭을 바꿔도 7분 30초로 되돌아가지 않게).
-   ② 버스 GPS 위치에서 우리 정류장까지 남은 길을 재서 계산한 시간이 더 빠르면 그걸 써요.
-   ③ 한 정거장 전이거나 1분 안 남으면 "곧 도착". */
-const TRK = {};          // "정류장|노선" → [{ P:남은 정거장, A:서버 초, eta:도착 시각(ms), seen }]
+/* ---------- 도착 시간 계산 (2.8) ----------
+   ① 종점에서 출발 시간을 기다리는 버스는 줄여 세지 않고, 시간표 출발 시간에 맞춰 계산해요.
+   ② 달리는 버스는 GPS 위치 → 우리 정류장까지 남은 구간을 시간표 소요시간으로 재고, TAGO 도착 예정과 섞어요.
+   ③ 실제로 움직인 속도를 폰이 배워서(노선별) 다음 계산에 써요.
+   ④ 버스 한 대 = 시간표 한 칸으로 짝지어서, 늦게 오는 버스가 사라지거나 다음 버스로 넘어가지 않게 해요.
+   ⑤ 한 정거장 전이거나 1분 안 남으면 "곧 도착". */
+const GATE = { r230:0, r111e:2, r2301:1, r111s:1 };   // 출발 시간까지 기다리는 종점 (seq 순서)
+ROUTES.forEach(r => {
+  r.gate = GATE[r.id];
+  const n = r.seq.length, w = [0], hi = homeIdx(r);
+  for (let i = 1; i < n; i++){ const p = STOPS[r.seq[i - 1][0]], q = STOPS[r.seq[i][0]]; w.push(w[i - 1] + dist(p.lat, p.lng, q.lat, q.lng) + 90); }  // 90m ≈ 정류장에 서는 시간
+  const an = [...new Set([0, r.gate, hi, n - 1])].sort((a, b) => a - b), base = r.seq.map(x => x[1]);
+  r.off = base.slice();
+  for (let k = 1; k < an.length; k++) for (let i = an[k - 1]; i <= an[k]; i++)
+    r.off[i] = base[an[k - 1]] + (base[an[k]] - base[an[k - 1]]) * (w[i] - w[an[k - 1]]) / Math.max(1, w[an[k]] - w[an[k - 1]]);
+  r.seq.forEach((x, i) => { x[1] = Math.round(r.off[i]); });
+});
+const offAt = (r, p) => { const i = Math.max(0, Math.min(r.off.length - 1, Math.floor(p))), j = Math.min(r.off.length - 1, i + 1); return r.off[i] + (r.off[j] - r.off[i]) * Math.max(0, Math.min(1, p - i)); };
+const gpsOk = b => b.lat > 33 && b.lat < 39 && b.lng > 124 && b.lng < 132;
+/* 버스가 노선의 몇 번째 정류장쯤에 있는지 (예: 3.4 = 3번과 4번 사이) */
+function busPos(r, b){
+  const n = r.seq.length;
+  if (b.nodeord < r.seq[0][2] || b.nodeord > r.seq[n - 1][2]) return null;
+  let i0 = 0; for (let i = 0; i < n; i++) if (r.seq[i][2] <= b.nodeord) i0 = i;
+  if (!gpsOk(b)) return i0 + (i0 < n - 1 ? .3 : 0);
+  let best = null;
+  const kx = 111320 * Math.cos(b.lat * Math.PI / 180), ky = 110540;
+  for (const j of [i0, i0 - 1, i0 + 1]){
+    if (j < 0 || j >= n - 1) continue;
+    const A = STOPS[r.seq[j][0]], B = STOPS[r.seq[j + 1][0]];
+    const vx = (B.lng - A.lng) * kx, vy = (B.lat - A.lat) * ky, px = (b.lng - A.lng) * kx, py = (b.lat - A.lat) * ky;
+    const t = Math.max(0, Math.min(1, (px * vx + py * vy) / Math.max(1, vx * vx + vy * vy))), d = Math.hypot(px - t * vx, py - t * vy);
+    if (!best || d < best.d - 40) best = { d, p:j + t };
+  }
+  return !best || best.d > 700 ? i0 + (i0 < n - 1 ? .3 : 0) : best.p;
+}
+
+/* TAGO 도착 예정: 같은 값이 계속 오면 처음 받은 때부터 줄여요 */
+const TRK = {};          // "정류장|노선" → [{ P:남은 정거장, A:서버 초, eta, no }]
 (function(){ const t = store.get("busapp.trk", null); if (t && t.at && Date.now() - t.at < 180000) Object.assign(TRK, t.d || {}); })();
 const saveTrk = () => store.set("busapp.trk", { at:Date.now(), d:TRK });
 function trackArr(n, list, T){
@@ -717,80 +817,113 @@ function trackArr(n, list, T){
       let bi = -1;
       old.forEach((t, i) => { if (used.has(i)) return; const dp = t.P - x.arrprevstationcnt; if (dp >= 0 && dp <= 3 && (bi < 0 || dp < old[bi].P - x.arrprevstationcnt)) bi = i; });
       const t = bi >= 0 ? old[bi] : null; if (t) used.add(bi);
-      let eta;
-      if (t && t.A === x.arrtime && t.P === x.arrprevstationcnt) eta = t.eta;                    // 서버 값 그대로 → 계속 줄이기
-      else eta = T - (t && prevAt && T - prevAt < 90000 ? (T - prevAt) / 2 : 0) + x.arrtime * 1000; // 값이 바뀜 → 지난 조회와 이번 조회 사이에 바뀐 걸로
-      return { P:x.arrprevstationcnt, A:x.arrtime, eta:Math.round(eta), seen:T };
+      const eta = t && t.A === x.arrtime && t.P === x.arrprevstationcnt ? t.eta
+        : T - (t && prevAt && T - prevAt < 90000 ? (T - prevAt) / 2 : 0) + x.arrtime * 1000;
+      return { P:x.arrprevstationcnt, A:x.arrtime, eta:Math.round(eta), no:x.routeno };
     });
   });
 }
-const BUS_V = 6.5, BUS_DWELL = 8;   // 버스 평균 속도(m/s, 약 23km/h) · 정류장마다 서는 시간(초)
-const geomReq = {};
-function roadDist(r, i0, bp, idx){
-  const g = (typeof geomMem !== "undefined" && geomMem[r.id]) || store.get("busapp.geom." + GEOM_VER + "." + r.id, null);
-  if (g && g.line && g.idx && g.idx[idx] > g.idx[i0]){
-    const a = g.idx[i0], b = g.idx[Math.min(i0 + 1, idx)];
-    let best = a, bd = Infinity;
-    for (let j = a; j <= b; j++){ const d = dist(g.line[j][0], g.line[j][1], bp[0], bp[1]); if (d < bd){ bd = d; best = j; } }
-    if (bd < 250){
-      let s = bd;
-      for (let j = best; j < g.idx[idx]; j++) s += dist(g.line[j][0], g.line[j][1], g.line[j + 1][0], g.line[j + 1][1]);
-      return s;
-    }
-  }
-  if (!PREVIEW && !geomReq[r.id] && typeof routeGeom === "function"){ geomReq[r.id] = 1; routeGeom(r).catch(() => {}); }
-  const P = i => [STOPS[r.seq[i][0]].lat, STOPS[r.seq[i][0]].lng];
-  let s = dist(bp[0], bp[1], P(i0 + 1)[0], P(i0 + 1)[1]);
-  for (let j = i0 + 1; j < idx; j++) s += dist(P(j)[0], P(j)[1], P(j + 1)[0], P(j + 1)[1]);
-  return s * 1.2;
-}
-/* 버스 GPS 위치로 계산한 도착 시각 */
-function gpsEta(r, idx, P){
-  const b = LIVE.bus[r.rid[0]]; if (!fresh(b)) return null;
-  const my = r.seq[idx][2], want = my - P;
-  const bus = b.list.filter(x => x.nodeord < my && Math.abs(x.nodeord - want) <= 1).sort((x, y) => Math.abs(x.nodeord - want) - Math.abs(y.nodeord - want))[0];
-  if (!bus || !(bus.lat > 33 && bus.lat < 39 && bus.lng > 124 && bus.lng < 132)) return null;
-  const i0 = r.seq.findIndex(q => q[2] === bus.nodeord);
-  if (i0 < 0 || i0 >= idx) return null;
-  const d = roadDist(r, i0, [bus.lat, bus.lng], idx);
-  return { ms:Math.round(b.at + (d / BUS_V + (idx - i0 - 1) * BUS_DWELL) * 1000), d };
-}
-/* 정류장(idx)에 이 노선 버스가 언제 오는지 (실시간) */
-function liveEtas(r, idx){
-  if (!LIVE.on) return null;
-  const n = r.seq[idx][0]; if (NEED) NEED.nodes.add(n);
-  const a = LIVE.arr[n]; if (!fresh(a)) return null;
-  const out = [];
-  r.rid.forEach(rid => out.push(...etaFor(n, rid, r, idx)));
-  return out.sort((p, q) => p.ms - q.ms);
-}
-/* 한 정류장 · 한 노선의 도착 예정 목록 (r, idx를 알면 GPS로 다듬기) */
-function etaFor(n, rid, r, idx){
-  const a = LIVE.arr[n], now = Date.now();
-  return (TRK[n + "|" + rid] || []).map(t => {
-    const x = { ms:t.eta, prev:t.P, no:String(((a && a.list.find(q => q.routeid === rid)) || {}).routeno || (r ? r.no : "")) };
-    if (r && rid === r.rid[0] && t.eta - now < 20 * 60000){
-      if (NEED) NEED.routes.add(rid);
-      const g = gpsEta(r, idx, t.P);
-      if (g && g.ms < x.ms) x.ms = g.ms;
-      if (g && g.d < 350) x.soon = true;
-    }
-    if (t.P <= 1 || x.ms - now < 60000) x.soon = true;
-    if (x.soon) SOON.add(x.ms);
-    return x;
+
+/* 버스 한 대씩 따라가기 + 실제 속도 배우기 + 예상이 맞았는지 기록 */
+const VEH = {}, PRED = {};
+const PACE = store.get("busapp.pace", {});
+const pace = r => { const q = PACE[r.id] || { t:0, o:0 }; return Math.max(.75, Math.min(1.35, (q.t + 900) / (q.o + 900))); };
+let ACC = store.get("busapp.acc", []);
+function trackBuses(rid, list, T){
+  const seen = new Set();
+  list.forEach(b => {
+    const k = rid + "|" + (b.vehicleno || "ord" + b.nodeord), v = VEH[k]; seen.add(k); b.key = k;
+    const same = v && v.nodeord === b.nodeord && v.lat === b.lat && v.lng === b.lng, gap = v ? T - v.seen : 0;
+    b.at = same ? v.at : T - (v && gap < 90000 ? gap / 2 : 0);
+    if (v) ROUTES.filter(r => r.rid[0] === rid).forEach(r => {
+      const p0 = busPos(r, v), p1 = busPos(r, b); if (p0 == null || p1 == null || p1 < p0) return;
+      const hi = homeIdx(r), dt = gap / 1000, doff = (offAt(r, p1) - offAt(r, p0)) * 60;
+      if (p0 < hi && p1 >= hi && gap < 150000) noteAcc(r, k, T - gap / 2);
+      if (p0 < r.gate + .5 || p1 > r.seq.length - 1.4) return;
+      if (dt < 5 || dt > 600 || doff > dt * 3 + 60 || (doff < 1 && (dt > 90 || T - v.at > 120000))) return;
+      const q = PACE[r.id] = PACE[r.id] || { t:0, o:0 }; q.t += dt; q.o += doff;
+      if (q.o > 3600){ q.t /= 2; q.o /= 2; }
+      store.set("busapp.pace", PACE);
+    });
+    VEH[k] = { nodeord:b.nodeord, lat:b.lat, lng:b.lng, at:b.at, seen:T };
   });
+  Object.keys(VEH).forEach(k => { if (k.indexOf(rid + "|") === 0 && !seen.has(k) && T - VEH[k].seen > 300000) delete VEH[k]; });
 }
-function liveArrival(r, idx){
-  const e = liveEtas(r, idx); if (!e) return null;
-  return e.length ? { etaMs:e[0].ms, prev:e[0].prev, no:e[0].no, soon:!!e[0].soon } : { none:true };
+function noteAcc(r, k, at){
+  const key = k + "|" + r.id, l = PRED[key]; delete PRED[key]; if (!l) return;
+  const near = m => { const x = l.filter(q => Math.abs(at - q.at - m * 60000) < 75000).sort((a, b) => Math.abs(at - a.at - m * 60000) - Math.abs(at - b.at - m * 60000))[0]; return x ? Math.round((x.ms - at) / 6000) / 10 : null; };
+  const e10 = near(10), e5 = near(5); if (e10 == null && e5 == null) return;
+  ACC = [{ no:r.no, st:stopLabel(r.home), at:Math.round(at), e10, e5 }].concat(ACC).slice(0, 12); store.set("busapp.acc", ACC);
+}
+
+const GRACE = 180000;   // 시간표 시간이 지나도 3분(버스 위치를 모르면 5분)은 "올 시간"으로 둬요
+let nearLive = false;
+/* 이 정류장(idx)에 이 노선 버스가 차례로 언제 오는지. 시간표 한 칸마다 { …시간표, ms:예상 시각, live } */
+function upcoming(r, idx, count){
+  const now = Date.now(), n = r.seq[idx][0], my = r.seq[idx][2], g = r.gate;
+  const runs = runsAt(r, idx, 99, 45 * 60000); runs.forEach(x => { x.ms = x.depMs; x.live = null; });
+  if (LIVE.on){
+    if (NEED){ NEED.nodes.add(n); if (idx >= g) NEED.routes.add(r.rid[0]); }
+    const B = fresh(LIVE.bus[r.rid[0]]) ? LIVE.bus[r.rid[0]] : null, cars = [], sp = pace(r);
+    const span = (p, q) => (offAt(r, q) - offAt(r, p)) * 60000;          // 시간표 기준 소요 (ms)
+    const gateDep = x => x.depMs - span(g, idx);
+    const take = (ms, max) => { const f = x => x.depMs > ms ? (x.depMs - ms) * 3 : ms - x.depMs, c = runs.filter(x => !x.used && Math.abs(x.depMs - ms) <= max).sort((a, b) => f(a) - f(b))[0]; if (c) c.used = true; return c; };   // 버스는 일찍보다 늦게 오는 일이 많아요
+    const past = [];
+    if (B) B.list.forEach(b => {
+      const p = busPos(r, b); if (p == null) return;
+      if (p > idx + .15){ if (!(idx === g && p < g + .3)) past.push(span(idx, p) * sp); return; }
+      cars.push({ p, ord:b.nodeord, at:b.at || B.at, b, no:r.no });
+    });
+    past.filter(ago => ago < 35 * 60000).sort((a, b) => b - a).forEach(ago => { const x = take(now - ago, 20 * 60000); if (x) x.gone = true; });   // 이미 지나간 버스
+    if (fresh(LIVE.arr[n])) r.rid.forEach(rid => (TRK[n + "|" + rid] || []).forEach(t => {
+      const main = rid === r.rid[0], c = main ? cars.filter(x => x.b && !x.t && Math.abs(my - t.P - x.ord) <= 3).sort((a, b) => Math.abs(my - t.P - a.ord) - Math.abs(my - t.P - b.ord))[0] : null;
+      if (c) c.t = t;
+      else if (idx - t.P > g || (t.P <= 1 && idx > g)) cars.push({ p:Math.max(0, idx - t.P + (t.P ? .3 : -.2)), at:null, t, no:t.no });   // 위치 정보가 없는 버스
+    }));
+    // 종점에 서 있는 버스가 맡을 시간: 아직 안 떠난 늦은 시간과 다음 시간 중 가까운 쪽
+    const turn = () => { const q = runs.filter(x => !x.used), lt = q.filter(x => gateDep(x) < now && now - gateDep(x) < 25 * 60000).pop(), nx = q.find(x => gateDep(x) >= now); return lt && (!nx || now - gateDep(lt) <= gateDep(nx) - now) ? lt : nx; };
+    const gs = STOPS[r.seq[g][0]], wait = [], run = [];
+    cars.forEach(c => {
+      const atGate = c.p <= g || (c.p < g + 1 && c.b && gpsOk(c.b) && dist(c.b.lat, c.b.lng, gs.lat, gs.lng) < 150);
+      const nx = turn();
+      (atGate || (c.p < g + 1 && nx && gateDep(nx) - now > 4 * 60000 && !runs.some(x => !x.used && Math.abs(gateDep(x) - now) < 8 * 60000)) ? wait : run).push(c);
+    });
+    run.sort((a, b) => b.p - a.p).forEach(c => {
+      const rem = span(c.p, idx), lo = now + rem * .45;
+      let ms = c.at != null ? c.at + rem * sp - 15000 : null;
+      if (c.t){ const t = Math.min(Math.max(c.t.eta, lo), now + rem * 1.9 + 150000); ms = ms == null ? t * .5 + (now + rem * sp) * .5 : ms * .6 + t * .4; }
+      ms = Math.round(Math.max(ms, lo));
+      const soon = idx - c.p <= 1 || (c.t && c.t.P <= 1) || ms - now < 60000;
+      const prev = Math.max(1, Math.ceil(idx - c.p - .05)), live = { etaMs:ms, prev, no:c.no, soon, wait:false, stop:STOPS[r.seq[Math.floor(c.p)][0]].name };
+      let x = take(ms, 30 * 60000);
+      if (!x){ const dm = msToMin(ms); x = { r, idx, stop:n, homeMin:dm - r.seq[idx][1], depMin:dm, depMs:ms, no:c.no, exact:false, extra:true, used:true }; runs.push(x); }
+      x.ms = ms; x.live = live; if (c.no) x.no = c.no;
+      if (soon) SOON.add(ms);
+      if (ms - now < 10 * 60000) nearLive = true;
+      if (c.b && idx === homeIdx(r)){ const k = c.b.key + "|" + r.id, l = PRED[k] = PRED[k] || []; if (!l.length || now - l[l.length - 1].at > 25000) l.push({ at:now, ms }); if (l.length > 60) l.shift(); }
+    });
+    wait.forEach(c => {
+      const x = turn(); if (!x || gateDep(x) - now > 40 * 60000) return;
+      x.used = true;
+      const late = gateDep(x) < now - 60000;
+      x.ms = late ? Math.round(now + span(g, idx) * sp + 30000) : x.depMs;
+      x.live = { etaMs:x.ms, prev:idx - g, no:x.no, soon:false, wait:true, late, stop:gs.name };
+    });
+  }
+  const out = runs.filter(x => !x.gone && (x.live || x.depMs >= now - (LIVE.on && fresh(LIVE.bus[r.rid[0]]) ? GRACE : 300000))).sort((a, b) => a.ms - b.ms);
+  if (S.alarm) out.forEach(x => { if (x.live) alarmEta(r.id + "|" + x.stop + "|" + x.depMs, x.ms); });
+  return out.slice(0, count || 4);
+}
+/* 화면용: 실시간이면 live, 연결은 됐는데 오는 버스가 없으면 { none } */
+const liveOf = x => x && x.live ? x.live : LIVE.on && x && fresh(LIVE.arr[x.stop]) ? { none:true } : null;
+const liveTag = lv => !lv ? "" : lv.wait && !lv.prev ? "정류장에 와 있어요" + (lv.late ? " · 곧 출발" : "") : lv.wait ? lv.stop + (lv.late ? "에서 곧 출발" : "에서 출발 대기") : lv.soon ? "실시간 · 곧 도착" : "실시간 · " + lv.prev + "정거장 전";
+/* 우리 노선이 아닌 버스: TAGO 값만으로 */
+function etaFor(n, rid){
+  const now = Date.now();
+  return (TRK[n + "|" + rid] || []).map(t => { const x = { ms:Math.max(t.eta, t.P > 1 ? now + t.P * 25000 : 0), prev:t.P }; if (t.P <= 1 || x.ms - now < 60000) SOON.add(x.ms); return x; });
 }
 /* 다음 조회까지 간격: 10분 안에 오는 버스가 있으면 15초, 아니면 30초 */
-function pollGap(){
-  if (MAP.open && MAP.sel) return 15000;
-  const now = Date.now();
-  for (const k in TRK){ if (NEED && !NEED.nodes.has(k.split("|")[0])) continue; if (TRK[k].some(t => t.eta - now < 10 * 60000)) return 15000; }
-  return 30000;
-}
+const pollGap = () => (MAP.open && MAP.sel) || nearLive ? 15000 : 30000;
 function liveBuses(r){
   if (!LIVE.on) return null;
   const id = r.rid[0]; if (NEED) NEED.routes.add(id);
@@ -811,7 +944,9 @@ async function liveRefresh(){
       let list;
       try { list = await tago("BusLcInfoInqireService", "getRouteAcctoBusLcList", { cityCode:CITY, routeId:id, numOfRows:"50" }); }
       catch (e) { liveLog("버스 위치 실패(" + id + "): " + (e.message || e)); if (/LIMITED|EXCEEDS/i.test(e.message || "")) throw e; return; }
-      LIVE.bus[id] = { at:Date.now(), list:list.map(x => ({ nodeord:+x.nodeord, nodenm:x.nodenm, nodeid:x.nodeid, vehicleno:x.vehicleno, lat:+x.gpslati || 0, lng:+x.gpslong || 0 })) };
+      const TB = Date.now(), LB = list.map(x => ({ nodeord:+x.nodeord, nodenm:x.nodenm, nodeid:x.nodeid, vehicleno:x.vehicleno, lat:+x.gpslati || 0, lng:+x.gpslong || 0 }));
+      trackBuses(id, LB, TB);
+      LIVE.bus[id] = { at:TB, list:LB };
     })));
     LIVE.lastOk = Date.now(); LIVE.err = ""; saveTrk();
   } catch (e) { LIVE.err = e.message || String(e); LIVE.failAt = Date.now(); if (/LIMITED|EXCEEDS/i.test(LIVE.err)) LIVE.hold = Date.now() + 10 * 60000; liveLog("갱신 실패: " + LIVE.err); }
@@ -988,16 +1123,9 @@ const kindTag = (t, k) => '<span class="kind k-' + k + '">' + esc(t) + '</span>'
 const header = (title, sub) => '<header class="bar"><button class="iconbtn" data-act="back" aria-label="뒤로">' + svg("back", 2.4) + '</button><div><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></header>';
 const easy = () => SET.mode !== "normal";
 /* 지금 기다리는 버스가 시간표의 몇 시 버스인지 */
-function busWhich(run, live){
-  const lab = (m, ex) => (m >= 1440 ? "내일 " : "") + korT(m) + (ex ? " 버스" : "쯤 버스");
-  if (!live) return lab(run.depMin, run.exact);
-  const r = run.r, off = r.seq[run.idx][1], m0 = midnight();
-  let best = null, bd = 20 * 60000;
-  for (let day = 0; day <= 1; day++) for (const x of r.times.map(norm)){
-    const dm = day * 1440 + hm(x.t) + off, d = Math.abs(m0 + dm * 60000 - live.etaMs);
-    if (d < bd){ bd = d; best = dm; }
-  }
-  return best != null ? lab(best, run.exact) : "실시간 버스";
+function busWhich(run){
+  if (run.extra) return "실시간 버스";
+  return (run.depMin >= 1440 ? "내일 " : "") + korT(run.depMin) + (run.exact ? " 버스" : "쯤 버스");
 }
 function busCard(o){
   const run = o.run, now = Date.now(), live = o.live && o.live.etaMs ? o.live : null;
@@ -1009,12 +1137,13 @@ function busCard(o){
   const col = st.k === "ok" ? "url(#rg)" : st.k === "warn" ? "var(--warn)" : st.k === "late" ? "var(--late)" : "var(--blue-line)";
   const key = run.r.id + "|" + run.stop + "|" + run.depMs, on = S.alarm && S.alarm.key === key;
   if (on && live) alarmEta(key, target);
-  const stopName = o.stopName || stopLabel(run.stop), busNo = live && live.no ? live.no : run.no, which = busWhich(run, live);
-  const srcTag = live ? kindTag("실시간 · " + (live.soon ? "곧 도착" : live.prev > 0 ? live.prev + "정거장 전" : "곧 도착"), "live")
+  const stopName = o.stopName || stopLabel(run.stop), busNo = live && live.no ? live.no : run.no, which = busWhich(run);
+  const srcTag = live ? kindTag(liveTag(live), live.wait ? "tt" : "live")
     : (LIVE.on ? kindTag(o.live && o.live.none ? "다가오는 버스 없음 · 시간표" : "시간표 기준", "tt") : "");
-  const timeB = live ? ampm(msToMin(target)) + ' <span class="num">' + hhmm(msToMin(target)) + '</span>'
+  const running = live && (!live.wait || live.late);
+  const timeB = running ? ampm(msToMin(target)) + ' <span class="num">' + hhmm(msToMin(target)) + '</span>'
     : (run.exact ? '' : '약 ') + (run.depMin >= 1440 ? '내일 ' : '') + ampm(run.depMin) + ' <span class="num">' + hhmm(run.depMin) + '</span>';
-  const depTxt = '<b>' + timeB + '</b>' + (live ? '<small>실시간 도착 예정</small>' : run.exact ? '' : '<small>예상 시간 · 미리 나가 계세요</small>');
+  const depTxt = '<b>' + timeB + '</b>' + (running ? '<small>' + (live.wait ? '늦게 출발하는 버스예요 · 예상 시간' : '실시간 도착 예정') + '</small>' : run.exact ? '' : '<small>예상 시간 · 미리 나가 계세요</small>');
   const frow = (lab, val) => '<div class="fr"><span class="fl">' + lab + '</span><div class="fv">' + val + '</div></div>';
   const mapBtn = o.mapStop ? '<button class="mapbtn" data-act="map" data-stop="' + o.mapStop + '"' + (o.mapRoute ? ' data-rid="' + o.mapRoute.rid + '" data-from="' + o.mapRoute.from + '" data-to="' + o.mapRoute.to + '"' : '') + '>' + svg("pin", 2.2) + '지도에서 보기</button>' : '';
   const h = '<section class="card main"><div class="main-top"><div class="ring"><svg viewBox="0 0 224 224"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56ADFF"/><stop offset="1" stop-color="#2F62F5"/></linearGradient></defs>' +
@@ -1026,7 +1155,7 @@ function busCard(o){
     '<div class="facts">' +
       frow('타는 곳', '<b>' + esc(stopName) + '</b>' + (o.where ? '<small>' + o.where + '</small>' : '') + mapBtn) +
       frow('버스', '<span class="pk"><span class="plate' + (easy() ? '' : ' sm') + '">' + esc(busNo) + '<small>번</small></span>' + kindTag(o.label, o.k) + '</span>') +
-      frow(live ? '도착' : '출발', depTxt) +
+      frow(running ? '도착' : '출발', depTxt) +
       (o.arrive ? frow('내리는 곳', o.arrive) : '') + '</div>' +
     '<div class="btnrow">' + (canSpeak ? '<button class="btn" data-act="speak">' + svg("spk") + '소리로 듣기</button>' : '') +
     '<button class="btn ' + (on ? 'btn--on' : 'btn--pri') + '" data-act="alarm" data-key="' + esc(key) + '" data-ms="' + target + '" data-no="' + esc(busNo) + '" data-stop="' + esc(stopName) + '"' + (canSpeak ? '' : ' style="grid-column:1/-1"') + '>' + svg(on ? "bellOff" : "bell") + (on ? '알림 끄기' : '알림 받기') + '</button></div>' +
@@ -1034,7 +1163,7 @@ function busCard(o){
   let sp = (o.title ? o.title + ". " : "") + stopName + " 정류장에서 " + busNo + "번 버스를 타세요. " + o.label + "예요. ";
   if (tmr) sp += "오늘 버스는 끝났어요. 내일 " + korT(run.depMin) + " 버스예요.";
   else if (live && (live.soon || left < 60000)) sp += busNo + "번 버스가 곧 도착해요. 정류장에서 기다리세요.";
-  else sp += (live ? "실시간으로 " : korT(run.depMin) + " 버스예요. ") + (leftMin <= 0 ? "지금 올 시간이에요." : (leftMin >= 60 ? Math.floor(leftMin / 60) + "시간 " : "") + (leftMin % 60) + "분 남았어요.");
+  else sp += (running ? "실시간으로 " : korT(run.depMin) + " 버스예요. ") + (leftMin <= 0 ? "지금 올 시간이에요." : (leftMin >= 60 ? Math.floor(leftMin / 60) + "시간 " : "") + (leftMin % 60) + "분 남았어요.");
   S.speech = sp;
   return h;
 }
@@ -1048,7 +1177,7 @@ function routeBlock(o){
   if (b){
     b.list.forEach(x => { const k = items.findIndex(it => it.ord === x.nodeord); if (k >= 0) busIdx.push(k); });
     const ahead = busIdx.filter(k => k <= from).sort((p, q) => q - p)[0];
-    busNote = ahead != null ? "버스가 " + items[ahead].name + "에 있어요 · " + (from - ahead === 0 ? "곧 도착" : (from - ahead) + "정거장 전") + " (실시간)"
+    busNote = ahead != null && ahead <= r.gate && from > ahead ? items[ahead].name + "에서 출발 시간을 기다리고 있어요 (실시간)" : ahead != null ? "버스가 " + items[ahead].name + "에 있어요 · " + (from - ahead === 0 ? "곧 도착" : (from - ahead) + "정거장 전") + " (실시간)"
       : busIdx.length ? "타는 곳 쪽으로 오는 버스가 아직 없어요 (실시간)" : "지금 이 노선에 운행 중인 버스가 없어요 (실시간)";
   } else {
     const now = msToMin(Date.now()), first = items[0].t, last = items[items.length - 1].t;
@@ -1094,9 +1223,7 @@ function liveGroups(nodeids){
     const a = LIVE.arr[n]; if (!fresh(a)) return;
     const ids = [...new Set(a.list.map(x => x.routeid))];
     ids.forEach(rid => {
-      const r = ROUTES.find(q => q.rid[0] === rid && q.seq.some((x, j) => x[0] === n && j < q.seq.length - 1));
-      const idx = r ? r.seq.findIndex((x, j) => x[0] === n && j < r.seq.length - 1) : -1;
-      const e = etaFor(n, rid, idx >= 0 ? r : null, idx);
+      const e = etaFor(n, rid);
       const gg = (g[rid] = g[rid] || { no:(a.list.find(x => x.routeid === rid) || {}).routeno, etas:[] });
       gg.etas.push(...e);
     });
@@ -1105,20 +1232,13 @@ function liveGroups(nodeids){
   return g;
 }
 function sbRow(o){
-  // o: { act, v, sel, no, dir, live:[{ms,prev}], runs:[run] }
-  let t1, t2;
-  if (o.live && o.live.length){
-    const e = o.live[0], e2 = o.live[1];
-    t1 = '<span class="sb-t1 live">' + cd(e.ms, "min") + (e.prev > 0 ? ' <small>(' + e.prev + '개 전)</small>' : '') + '</span>';
-    t2 = '<span class="sb-t2">' + (e2 ? cd(e2.ms, "min") + (e2.prev > 0 ? ' <small>(' + e2.prev + '개 전)</small>' : '') : '다음 정보 없음') + '</span>';
-  } else {
-    const r1 = o.runs[0], r2 = o.runs[1];
-    t1 = '<span class="sb-t1">' + (r1 ? cd(r1.depMs, "min") : '운행 끝') + '</span>';
-    t2 = '<span class="sb-t2">' + (r2 ? cd(r2.depMs, "min") : (r1 ? tl(r1.depMin) : '')) + '</span>';
-  }
+  // o: { act, v, sel, no, dir, list:[upcoming] } 또는 다른 노선은 { live:[{ms,prev}] }
+  const L = o.live ? o.live.map(e => ({ ms:e.ms, live:{ prev:e.prev } })) : o.list, a = L[0], b = L[1];
+  const run = x => x && x.live && !x.live.wait;
+  const one = (x, first) => !x ? "" : cd(x.ms, "min") + (run(x) ? (x.live.prev > 0 ? ' <small>(' + x.live.prev + '개 전)</small>' : '') : first ? '' : x.depMin != null ? ' <small>(' + tl(x.depMin) + ')</small>' : '');
   return '<li><button class="sb-row" data-act="' + o.act + '" data-v="' + o.v + '"' + (o.sel ? ' data-sel="' + o.sel + '"' : '') + '>' +
     '<span><span class="sb-top"><span class="sb-tag">일반</span><b class="sb-no">' + esc(o.no) + '</b>' + (o.kind || '') + '</span><span class="sb-dir">' + esc(o.dir || '') + '</span></span>' +
-    '<span class="sb-r">' + t1 + t2 + '</span></button></li>';
+    '<span class="sb-r"><span class="sb-t1' + (run(a) ? ' live' : '') + '">' + (a ? one(a, true) : '운행 끝') + '</span><span class="sb-t2">' + (b ? one(b) : a && a.depMin != null ? tl(a.depMin) : '다음 정보 없음') + '</span></span></button></li>';
 }
 function sbCard(title, sub, liveRows, ttRows, mapStop){
   let h = '<section class="card"><div class="sb-h"><div><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p></div><div style="display:flex;gap:8px">' +
@@ -1133,51 +1253,87 @@ function stopBoard(home){
   const H = HOME_STOPS[home], st = STOPS[home], routes = ROUTES.filter(r => r.home === home);
   const groups = LIVE.on ? liveGroups([home]) : {}, used = new Set(), liveRows = [], ttRows = [];
   for (const r of routes){
-    const etas = r.rid.flatMap(id => (groups[id] && groups[id].etas) || []).sort((a, b) => a.ms - b.ms);
     r.rid.forEach(id => used.add(id));
-    const row = { act:"go", v:VIEW_OF(r.id), sel:r.id, no:r.no, kind:kindTag(r.outShort, r.outK), dir:DIRS[r.id], runs:runsAt(r, homeIdx(r), 2) };
-    if (etas.length) liveRows.push([etas[0].ms, sbRow(Object.assign(row, { live:etas }))]);
-    else ttRows.push([row.runs[0] ? row.runs[0].depMs : 9e15, sbRow(row)]);
+    const list = upcoming(r, homeIdx(r), 2), a = list[0];
+    const row = [a ? a.ms : 9e15, sbRow({ act:"go", v:VIEW_OF(r.id), sel:r.id, no:a ? a.no : r.no, kind:kindTag(r.outShort, r.outK), dir:DIRS[r.id], list })];
+    (a && a.live && !a.live.wait ? liveRows : ttRows).push(row);
   }
   Object.entries(groups).forEach(([rid, g]) => { if (!used.has(rid) && g.etas.length) liveRows.push([g.etas[0].ms, sbRow({ act:"refresh", v:"", no:g.no, dir:"이 정류장을 지나는 다른 버스", live:g.etas })]); });
   return sbCard(H.label + " (" + st.no + ")", H.dir, liveRows.sort((a, b) => a[0] - b[0]).map(x => x[1]), ttRows.sort((a, b) => a[0] - b[0]).map(x => x[1]), home);
 }
 
 /* ---------- 화면: 홈 ---------- */
+const shown = x => x.live && (!x.live.wait || x.live.late) ? msToMin(x.ms) : x.depMin;   // 화면에 적을 시각 (분)
 function nextFromHome(id){
-  const r = R(id), hi = homeIdx(r), run = runsAt(r, hi, 1)[0]; if (!run) return null;
-  const lv = liveArrival(r, hi), live = lv && lv.etaMs ? lv : null;
-  return { run, live, ms: live ? live.etaMs : run.depMs };
+  const r = R(id), run = upcoming(r, homeIdx(r), 1)[0];
+  return run ? { run, live:run.live, ms:run.ms } : null;
+}
+/* 조용히 위치 확인: 권한이 있으면 바로, 처음 한 번만 물어봐요 */
+const GP = { at:0, lat:0, lng:0, busy:false, try:0 };
+async function quietLocate(ask){
+  if (PREVIEW || GP.busy || Date.now() - GP.at < 60000 || Date.now() - GP.try < 25000) return;
+  GP.busy = true; GP.try = Date.now();
+  const ok = c => { const moved = !GP.at || dist(GP.lat, GP.lng, c.latitude, c.longitude) > 60; GP.at = Date.now(); GP.lat = c.latitude; GP.lng = c.longitude; if (moved && S.view === "main") render(); };
+  const opt = { enableHighAccuracy:true, timeout:12000, maximumAge:60000 };
+  try {
+    if (NATIVE && plug("Geolocation")){
+      const G = plug("Geolocation"); let p = await G.checkPermissions();
+      if (p.location !== "granted" && ask && !SET.askedLoc){ SET.askedLoc = true; saveSet(); p = await G.requestPermissions(); }
+      if (p.location === "granted") ok((await G.getCurrentPosition(opt)).coords);
+    } else if (navigator.permissions && navigator.geolocation && (await navigator.permissions.query({ name:"geolocation" })).state === "granted")
+      await new Promise(res => navigator.geolocation.getCurrentPosition(q => { ok(q.coords); res(); }, res, opt));
+  } catch (e) {}
+  GP.busy = false;
+}
+/* 집 가는 버스를 어디서 탈지: 밖이면 지금 위치, 집이거나 모르면 골라 둔 곳(처음엔 사천터미널) */
+const FROM0 = { name:"사천터미널", lat:35.0786634, lng:128.0961168 };
+function goBasis(){
+  const f = SET.from || FROM0, pick = { name:f.name, lat:f.lat, lng:f.lng, src:"pick" };
+  if (!GP.at || Date.now() - GP.at > 20 * 60000) return pick;
+  const hp = homePos(), d = dist(GP.lat, GP.lng, hp.lat, hp.lng);
+  if (d < 400) return pick;
+  const near = Math.min(...ROUTES.flatMap(r => r.seq.slice(0, homeIdx(r)).map(x => dist(GP.lat, GP.lng, STOPS[x[0]].lat, STOPS[x[0]].lng))));
+  return near > 2500 ? pick : { lat:GP.lat, lng:GP.lng, src:"gps" };
+}
+function keepFrom(){ S.homeSel = null; S.locErr = false; S.pickOpen = null; SET.from = { name:S.pos.name, lat:S.pos.lat, lng:S.pos.lng }; saveSet(); }
+/* 홈 화면 큰 카드 — list: [{ x:upcoming, act, v, sel, label, k, at, sub }] 빠른 순 */
+function hero(cls, icn, title, sub, list, foot){
+  const a = list[0], head = '<span class="hero-h"><span class="ic">' + svg(icn, 2.2) + '</span><span class="hero-tt"><b>' + title + '</b><small>' + esc(sub) + '</small></span></span>';
+  if (!a) return '<section class="card hero' + cls + '"><div class="hero-b">' + head + '<span class="hero-s">시간표가 없어요</span></div></section>';
+  const dat = o => 'data-act="' + o.act + '" data-v="' + o.v + '"' + (o.sel ? ' data-sel="' + o.sel + '"' : '');
+  const lv = a.x.live, tmr = a.x.depMin >= 1440 && !lv && a.x.ms - Date.now() > 7200000;
+  const tag = lv ? '<span class="hero-tag' + (lv.wait ? '' : ' on') + '">' + esc(liveTag(lv)) + '</span>' : '<span class="hero-tag">' + (tmr ? '오늘 버스는 끝났어요' : '시간표 기준') + '</span>';
+  return '<section class="card hero' + cls + '"><button class="hero-b" ' + dat(a) + '>' + head +
+    '<span class="hero-n">' + (tmr ? '<span class="w">내일 ' + ampm(a.x.depMin) + ' ' + hhmm(a.x.depMin) + '</span>' : cd(a.x.ms, "ring")) + '</span>' +
+    '<span class="hero-i"><span class="plate">' + esc(a.x.no) + '<small>번</small></span><b>' + (tmr ? '첫차예요' : esc(busWhich(a.x))) + '</b></span>' +
+    '<span class="hero-s">' + tag + '<span>' + esc(a.sub) + '</span></span><span class="hero-go">자세히 보기</span></button>' +
+    (list.length > 1 ? '<ul class="hero-next">' + list.slice(1, 3).map(o => '<li><button ' + dat(o) + '><span class="plate sm">' + esc(o.x.no) + '</span><span class="nx-l">' + esc(o.label) + '</span><span class="nx-t">' + (o.x.depMin >= 1440 && !o.x.live ? tl(o.x.depMin) : cd(o.x.ms, "min")) + '</span></button></li>').join("") + '</ul>' : '') + (foot || '') + '</section>';
 }
 function viewMain(){
-  const d = new Date(), now = nowMin(), hr = d.getHours();
-  const hello = hr >= 5 && hr < 11 ? "좋은 아침이에요" : hr >= 11 && hr < 17 ? "좋은 오후예요" : hr >= 17 && hr < 21 ? "좋은 저녁이에요" : "편안한 밤 보내세요";
-  let o = '<header class="top"><div><div class="brand"><img src="' + LOGO + '" alt=""><b>' + APP_NAME + '</b></div><p class="hello">' + hello + '</p><p class="today">' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()] + '요일</p></div>' +
+  const d = new Date(), now = nowMin();
+  let o = '<header class="top"><div><div class="brand"><img src="' + LOGO + '" alt=""><b>' + APP_NAME + '</b></div><p class="today">' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()] + '요일</p></div>' +
     '<div class="clock">' + (LIVE.on ? '<span class="livedot" title="실시간"></span>' : '') + ampm(now) + ' <span class="num">' + hhmm(now) + '</span></div></header>';
-  const n230 = ["r230", "r111e"].map(nextFromHome).filter(Boolean).sort((a, b) => a.ms - b.ms)[0], n111 = nextFromHome("r111s");
-  if (easy()){
-    const tile = (v, cls, icn, t, s, n) => '<button class="tile' + cls + '" data-act="go" data-v="' + v + '"><span class="tile-ic">' + svg(icn) + '</span><span class="tile-t">' + t + '</span><span class="tile-s">' + s + '</span><span class="tile-n">' + n + '</span></button>';
-    const nt = x => x ? (x.live ? '실시간 도착' : tl(x.run.depMin)) + '<em>' + cd(x.ms) + '</em>' : '시간표 없음';
-    o += '<h2 class="sec">어디 가세요?</h2><div class="grid">' +
-      tile("eup", " tile--hi", "bus", "읍 가는 버스", "230·111번 바로 나가요", nt(n230)) +
-      tile("sam", "", "sea", "삼천포 가는 버스", "111번 · 길 건너에서 타요", nt(n111)) +
-      tile("gohome", "", "home", "집 가는 버스", "가까운 정류장 찾기", "내 위치로 찾기") +
-      tile("times", "", "cal", "전체 시간표", "노선별로 보기", "시간 모두 보기") + '</div>';
-  } else {
-    const qa = (v, cls, icn, t, s) => '<button class="qa' + cls + '" data-act="go" data-v="' + v + '"><span class="ic">' + svg(icn) + '</span><b>' + t + '</b><span>' + s + '</span></button>';
-    o += '<div class="qas">' + qa("eup", " qa--hi", "bus", "읍 가는 버스", n230 ? cd(n230.ms) : "-") + qa("sam", "", "sea", "삼천포 가는 버스", n111 ? cd(n111.ms) : "-") + qa("gohome", "", "home", "집 가는 버스", "가까운 정류장") + '</div>';
-  }
-  o += stopBoard("SAB1151") + stopBoard("SAB1152");
-  if (!easy()) o += '<button class="btn btn--ghost" data-act="go" data-v="times">' + svg("cal") + '전체 시간표 보기</button>';
-  return o;
+  // 읍 나가는 버스: 세 노선 중 먼저 오는 순서
+  const eup = EUP.map(id => { const x = nextFromHome(id), r = R(id); return x && { x:x.run, act:"go", v:"eup", sel:id, label:r.outK === "slow" ? "돌아서 · 길 건너" : "바로 · 집 앞", sub:stopLabel(r.home) + "에서 타요 · " + (r.outK === "slow" ? "돌아서 가요" : "바로 가요") }; }).filter(Boolean).sort((a, b) => a.x.ms - b.x.ms);
+  // 집 들어가는 버스: 지금 위치(또는 골라 둔 곳)에서 먼저 오는 순서
+  const b = goBasis(), opts = homeOptions(b, b.src !== "gps");
+  const go = opts.map(q => q.runs[0] && { x:q.runs[0], act:"gofrom", v:q.r.id, label:STOPS[q.stop].name + " · " + q.ride + "분", sub:STOPS[q.stop].name + "에서 타요 · 집까지 " + q.ride + "분" }).filter(Boolean).sort((p, q) => p.x.ms - q.x.ms);
+  const from = b.src === "gps" ? "내 위치 근처에서 타요" : b.name + "에서 탈 때";
+  o += '<div class="heroes">' + hero(" hero--hi", "bus", "읍 나가는 버스", "집 앞에서 탈 때", eup) +
+    hero("", "home", "집 들어가는 버스", from, go, '<button class="hero-from" data-act="pickfrom">' + svg("pin", 2.2) + '타는 곳 바꾸기</button>') + '</div>';
+  const n111 = nextFromHome("r111s");
+  const qa = (v, icn, t, s) => '<button class="qa qa--row" data-act="go" data-v="' + v + '"><span class="ic">' + svg(icn) + '</span><span class="qa-x"><b>' + t + '</b><span>' + s + '</span></span></button>';
+  o += '<div class="qas qas--2">' + qa("sam", "sea", "삼천포 가는 버스", n111 ? (n111.run.depMin >= 1440 && !n111.live ? tl(n111.run.depMin) : cd(n111.ms)) : "-") + qa("times", "cal", "전체 시간표", "노선별로 보기") + '</div>';
+  if (easy() && !S.boards) return o + '<button class="btn btn--ghost" data-act="boards">' + svg("grid") + '정류장별로 모두 보기</button>';
+  return o + stopBoard("SAB1151") + stopBoard("SAB1152") + (easy() ? '<button class="btn btn--ghost" data-act="boards">접기</button>' : '');
 }
 
 /* ---------- 화면: 읍 · 삼천포 가는 버스 ---------- */
 function outView(rid, title, others){
-  const r = R(rid), hi = homeIdx(r), runs = runsAt(r, hi, 4), run = runs[0];
+  const r = R(rid), hi = homeIdx(r), runs = upcoming(r, hi, 4), run = runs[0];
   if (!run) return '<section class="card empty"><b>시간표가 없어요</b></section>';
   let o = '';
-  const lv = liveArrival(r, hi), H = HOME_STOPS[r.home];
+  const lv = liveOf(run), H = HOME_STOPS[r.home];
   const last = r.seq.length - 1;
   const arrive = '<b>' + stopLabel(r.seq[last][0]) + '</b><small>약 ' + tl((lv && lv.etaMs ? msToMin(lv.etaMs) : run.homeMin) + r.seq[last][1]) + ' 도착</small>';
   if (r.outK === "slow") o += '<div class="note"><b>돌아서 가는 버스예요.</b> ' + esc(r.outNote) + '. 빨리 가려면 삼정그린코아에서 230번이나 111번을 타세요.</div>';
@@ -1189,15 +1345,15 @@ function outView(rid, title, others){
       const x = nextFromHome(id); if (!x) continue;
       const rr = R(id);
       o += '<li><button class="row rt" data-act="eupsel" data-v="' + id + '"><span><span class="nm"><span class="plate sm">' + esc(x.run.no) + '</span>' + kindTag(rr.out, rr.outK) + '</span>' +
-        '<span class="sub">' + stopLabel(rr.home) + ' · ' + (x.live ? '실시간' : tl(x.run.depMin) + ' 출발') + '</span></span><span class="dl">' + cd(x.ms) + '</span></button></li>';
+        '<span class="sub">' + stopLabel(rr.home) + ' · ' + (x.live && !x.live.wait ? liveTag(x.live) : tl(x.run.depMin) + ' 출발') + '</span></span><span class="dl">' + cd(x.ms) + '</span></button></li>';
     }
     o += '</ul></section>';
   }
   o += routeBlock({ r, fromI:hi, toI:last, homeMin:run.homeMin, liveEtaMin: lv && lv.etaMs ? msToMin(lv.etaMs) : null, title:"버스 타고 가는 길",
-    firstTxt: lv && lv.etaMs ? '실시간 ' + tl(msToMin(lv.etaMs)) + ' 도착' : tl(run.depMin) + ' 출발' });
+    firstTxt: lv && lv.etaMs && !lv.wait ? '실시간 ' + tl(msToMin(lv.etaMs)) + ' 도착' : tl(run.depMin) + ' 출발' });
   if (runs.length > 1){
     o += '<section class="card"><div class="card-h"><h2>그 다음 ' + esc(r.no) + '번</h2><span>' + stopLabel(r.home) + ' (' + STOPS[r.home].no + ')</span></div><ul class="deps">';
-    for (const x of runs.slice(1)) o += '<li><div class="row static"><span class="dt num"><small>' + (x.depMin >= 1440 ? "내일 " : "") + ampm(x.depMin) + '</small>' + hhmm(x.depMin) + '</span><span class="dmid"><span class="plate sm">' + esc(x.no) + '</span></span><span class="dl">' + cd(x.depMs) + '</span></div></li>';
+    for (const x of runs.slice(1)) o += '<li><div class="row static"><span class="dt num"><small>' + (x.depMin >= 1440 ? "내일 " : "") + ampm(shown(x)) + '</small>' + hhmm(shown(x)) + '</span><span class="dmid"><span class="plate sm">' + esc(x.no) + '</span>' + (x.live && !x.live.wait ? kindTag("실시간", "live") : '') + '</span><span class="dl">' + cd(x.ms) + '</span></div></li>';
     o += '</ul></section>';
   }
   return o;
@@ -1212,7 +1368,7 @@ function viewSam(){ return header("삼천포 가는 버스", "길 건너 세븐�
 /* ---------- 화면: 집 가는 버스 ---------- */
 function pickCard(open){
   const boards = ["SAB305", "SAB424", "SAB945", "SAB946", "SAB656", "SAB302", "SAB916", "SAB285", "SAB514"].filter(k => STOPS[k]);
-  return '<details class="card pick"' + (open ? ' open' : '') + '><summary>지금 계신 곳 직접 고르기</summary>' +
+  return '<details class="card pick"' + (S.pickOpen == null ? (open ? ' open' : '') : S.pickOpen ? ' open' : '') + '><summary>지금 계신 곳 직접 고르기</summary>' +
     '<div class="half">자주 가는 곳</div><div class="places">' + PLACES.map((p, i) => '<button class="place" data-act="place" data-v="' + i + '">' + esc(p.name) + '</button>').join("") + '</div>' +
     '<div class="half">정류장</div><div class="places">' + boards.map(k => '<button class="place" data-act="stopplace" data-v="' + k + '">' + esc(STOPS[k].name) + '</button>').join("") + '</div></details>';
 }
@@ -1235,7 +1391,7 @@ function viewHome(){
     return o + '<section class="card loc"><div class="loc-lab">' + svg("pin") + whereTxt + '</div><div class="loc-name">집 앞이에요</div><div class="loc-meta">' + HOME.name + '까지 약 ' + fmtDist(homeD) + '</div>' +
       '<div class="loc-act"><button class="btn" data-act="locate">' + svg("re") + '다시 조회</button></div></section>' + pickCard(false);
   }
-  const opts = homeOptions(p);
+  const opts = homeOptions(p, p.src !== "gps");
   if (!opts.length) return o + '<section class="card empty"><b>집 가는 버스를 찾지 못했어요</b></section>' + pickCard(true);
   const sel = opts.find(x => x.r.id === S.homeSel) || opts[0];
   const st0 = STOPS[sel.stop], walk = walkMinOf(sel.d);
@@ -1243,7 +1399,7 @@ function viewHome(){
     '<div class="loc-meta">정류장 번호 ' + st0.no + ' · 여기서 약 ' + fmtDist(sel.d) + ' · 걸어서 ' + walk + '분쯤</div>' +
     '<div class="loc-act"><button class="btn btn--pri" data-act="map" data-stop="' + sel.stop + '" data-rid="' + sel.r.id + '" data-from="' + sel.idx + '" data-to="' + homeIdx(sel.r) + '">' + svg("walk") + '지도로 길찾기</button><button class="btn" data-act="locate">' + svg("re") + '다시 조회</button></div></section>';
   if (opts.length > 1) o += '<div class="pills" role="group">' + opts.map(x => '<button class="pill" data-act="homesel" data-v="' + x.r.id + '" aria-pressed="' + (x === sel) + '">' + x.r.no + '번<small>' + x.label + '</small></button>').join("") + '</div>';
-  const run = sel.runs[0], lv = liveArrival(sel.r, sel.idx);
+  const run = sel.runs[0], lv = liveOf(run);
   const homeTxt = sel.r.home === "SAB1152" ? "길 건너가 집" : "집 앞";
   if (run){
     const arrMin = lv && lv.etaMs ? msToMin(lv.etaMs) + sel.ride : run.homeMin;
@@ -1253,20 +1409,19 @@ function viewHome(){
   {
     const liveRows = [], ttRows = [];
     for (const x of opts){
-      const e = liveEtas(x.r, x.idx);
-      const row = { act:"homesel", v:x.r.id, no:x.r.no, kind:kindTag(x.label, x.k), dir:STOPS[x.stop].name + " 정류장 · " + fmtDist(x.d) + " · 집까지 " + x.ride + "분", runs:x.runs };
-      if (e && e.length) liveRows.push([e[0].ms, sbRow(Object.assign(row, { live:e }))]);
-      else ttRows.push([x.runs[0] ? x.runs[0].depMs : 9e15, sbRow(row)]);
+      const row = { act:"homesel", v:x.r.id, no:x.r.no, kind:kindTag(x.label, x.k), dir:STOPS[x.stop].name + " 정류장 · " + fmtDist(x.d) + " · 집까지 " + x.ride + "분", list:x.runs };
+      const e = x.runs[0];
+      (e && e.live && !e.live.wait ? liveRows : ttRows).push([e ? e.ms : 9e15, sbRow(row)]);
     }
     o += sbCard("집 가는 버스 한눈에", "가까운 정류장 기준 · 눌러서 바꾸기", liveRows.sort((a, b) => a[0] - b[0]).map(v => v[1]), ttRows.sort((a, b) => a[0] - b[0]).map(v => v[1]));
   }
   if (run){
     o += routeBlock({ r:sel.r, fromI:sel.idx, toI:homeIdx(sel.r), homeMin:run.homeMin, liveEtaMin: lv && lv.etaMs ? msToMin(lv.etaMs) : null, title:"버스 타고 가는 길",
-      firstTxt: lv && lv.etaMs ? '실시간 ' + tl(msToMin(lv.etaMs)) + ' 도착' : '', lastTxt:homeTxt });
+      firstTxt: lv && lv.etaMs && !lv.wait ? '실시간 ' + tl(msToMin(lv.etaMs)) + ' 도착' : '', lastTxt:homeTxt });
   }
   if (sel.runs.length > 1){
     o += '<section class="card"><div class="card-h"><h2>그 다음 ' + esc(sel.r.no) + '번</h2><span>' + esc(st0.name) + ' 시간표</span></div><ul class="deps">';
-    for (const x of sel.runs.slice(1, 4)) o += '<li><div class="row static"><span class="dt num"><small>' + (x.depMin >= 1440 ? "내일 " : "") + ampm(x.depMin) + '</small>' + hhmm(x.depMin) + '</span><span class="via">집 약 ' + tl(x.homeMin) + '</span><span class="dl">' + cd(x.depMs) + '</span></div></li>';
+    for (const x of sel.runs.slice(1, 4)) o += '<li><div class="row static"><span class="dt num"><small>' + (x.depMin >= 1440 ? "내일 " : "") + ampm(shown(x)) + '</small>' + hhmm(shown(x)) + '</span><span class="via">집 약 ' + tl(shown(x) + sel.ride) + '</span><span class="dl">' + cd(x.ms) + '</span></div></li>';
     o += '</ul></section>';
   }
   return o + pickCard(false);
@@ -1308,7 +1463,7 @@ function viewAlerts(){
   for (const r of ROUTES){
     const x = nextFromHome(r.id); if (!x) continue;
     const key = r.id + "|" + x.run.stop + "|" + x.run.depMs, on = a && a.key === key;
-    o += '<li><div class="row rt static"><span><span class="nm"><span class="plate sm">' + esc(x.run.no) + '</span>' + kindTag(r.out, r.outK) + '</span><span class="sub">' + stopLabel(r.home) + ' · ' + (x.live ? '실시간' : tl(x.run.depMin)) + ' · ' + cd(x.ms) + '</span></span>' +
+    o += '<li><div class="row rt static"><span><span class="nm"><span class="plate sm">' + esc(x.run.no) + '</span>' + kindTag(r.out, r.outK) + '</span><span class="sub">' + stopLabel(r.home) + ' · ' + (x.live && !x.live.wait ? '실시간' : tl(x.run.depMin)) + ' · ' + cd(x.ms) + '</span></span>' +
       '<button class="btn ' + (on ? 'btn--on' : '') + '" style="min-height:42px;padding:8px 12px" data-act="alarm" data-key="' + esc(key) + '" data-ms="' + x.ms + '" data-no="' + esc(x.run.no) + '" data-stop="' + esc(stopLabel(r.home)) + '">' + svg(on ? "bellOff" : "bell") + (on ? '끄기' : '켜기') + '</button></div></li>';
   }
   o += '</ul></section>';
@@ -1359,6 +1514,7 @@ function viewSettings(){
       '<input class="field" id="proxy" type="url" autocomplete="off" placeholder="(선택) 프록시 주소 — 웹에서 막힐 때만" value="' + esc(SET.proxy) + '">' +
       '<div class="loc-act" style="margin:0"><button class="btn btn--pri" data-act="livesave">' + svg("re") + '저장하고 연결 테스트</button>' + (tagoKey() || SET.proxy ? '<button class="btn btn--ghost" data-act="liveoff">끄기</button>' : '') + '</div>' +
       (LIVE.err ? '<div class="note"><b>연결 실패:</b> ' + esc(LIVE.err) + (/SERVICE_KEY|NOT_REGISTERED/i.test(LIVE.err) ? '<br>키를 받은 직후에는 1~2시간 뒤부터 돼요.' : '') + (/fetch|Load failed|NetworkError/i.test(LIVE.err) ? '<br>인터넷 연결을 확인하세요. 웹 주소에서 막히면 설치 앱을 쓰세요.' : '') + '</div>' : '') +
+      (ACC.length ? '<div class="note" style="background:var(--surface-2);color:var(--ink)"><b>예상이 얼마나 맞았나</b> (앱을 켜 둔 동안 지나간 버스)' + ACC.slice(0, 6).map(x => '<br>' + x.no + '번 · ' + tl(wrap(msToMin(x.at))) + ' 통과 · ' + [[x.e10, 10], [x.e5, 5]].filter(q => q[0] != null).map(q => q[1] + '분 전 예상 ' + (Math.abs(q[0]) < .5 ? '거의 정확' : Math.abs(q[0]) + '분 ' + (q[0] > 0 ? '늦게' : '빠르게') + ' 표시')).join(", ")).join("") + '</div>' : '') +
       (S.liveLog.length ? '<pre class="log">' + esc(S.liveLog.slice(-14).join("\n")) + '</pre>' : '') + '</div>';
   }
   o += '</section>';
@@ -1369,7 +1525,7 @@ function viewSettings(){
     '<div class="stack"><input class="field" id="kakaokey" type="password" autocomplete="off" placeholder="' + (kBuilt ? '앱 기본 키 사용 중' : 'JavaScript 키') + '" value="' + esc(SET.kakaoKey) + '">' +
     '<div class="loc-act" style="margin:0"><button class="btn btn--pri" data-act="kakaosave">' + svg("pin") + '저장</button></div>' +
     (kakaoErr && kakaoKey() ? '<div class="note"><b>카카오 지도 연결 실패:</b> ' + esc(kakaoErr) + '<br>카카오 개발자 사이트에서 ① 카카오맵 사용 설정 ON ② JavaScript SDK 도메인에 https://localhost 등록을 확인하세요.</div>' : '') + '</div></section>';
-  o += '<section class="card set"><div class="card-h"><h2>앱 정보</h2></div><div class="brand" style="margin-bottom:10px"><img src="' + LOGO + '" alt=""><b>' + APP_NAME + ' ' + APP_VER + '</b></div><p class="hint">시간표: 삼포교통(주) 2024.1.1 시간표 · 문의 055-832-1992<br>중간 정류장 시간과 위치는 예상값이에요. 실시간 버스가 연결되면 실제 값으로 바뀌어요.</p></section>';
+  o += '<section class="card set"><div class="card-h"><h2>앱 정보</h2></div><div class="brand" style="margin-bottom:10px"><img src="' + LOGO + '" alt=""><b>' + APP_NAME + ' ' + APP_VER + '</b></div><p class="hint">시간표: 삼포교통(주) 2024.1.1 시간표 · 문의 055-832-1992<br>종점에서 기다리는 버스는 시간표로, 달리는 버스는 GPS 위치로 계산해요.</p></section>';
   return o;
 }
 
@@ -1758,9 +1914,8 @@ function mapCard(){
     return;
   }
   const rows = stopRoutes(k).map(({ r: rr, i }) => {
-    const run = runsAt(rr, i, 1)[0]; if (!run && rr.id !== MAP.sel) return null;
-    const lv = liveArrival(rr, i), live = lv && lv.etaMs ? lv : null;
-    return { r:rr, run, live, ms:live ? live.etaMs : run ? run.depMs : Infinity };
+    const run = upcoming(rr, i, 1)[0]; if (!run && rr.id !== MAP.sel) return null;
+    return { r:rr, run, live:run && run.live && !run.live.wait ? run.live : null, ms:run ? run.ms : Infinity };
   }).filter(Boolean).sort((a, b) => a.ms - b.ms);
   const p = mapPos();
   card.innerHTML = '<div class="mc-h"><div style="min-width:0"><div class="mc-n">' + esc(s.name) + ' <small>' + s.no + '</small></div><div class="mc-d" id="mapdist">' + esc(mapDistText()) + '</div></div>' +
@@ -1819,7 +1974,7 @@ function renderTabs(){
 }
 function render(animate){
   lastMin = nowMin();
-  NEED = { nodes:new Set(), routes:new Set() }; SOON.clear();
+  NEED = { nodes:new Set(), routes:new Set() }; SOON.clear(); nearLive = false;
   const v = S.view;
   let html;
   try {
@@ -1827,6 +1982,7 @@ function render(animate){
   } catch (e) { html = '<section class="card empty"><b>화면을 그리다 문제가 생겼어요</b>' + esc(e.message) + '</section>'; }
   $main.innerHTML = html;
   if (animate){ $main.classList.remove("enter"); void $main.offsetWidth; $main.classList.add("enter"); }
+  if (S.alarm){ const [rid, st] = S.alarm.key.split("|"), r = R(rid), i = r ? r.seq.findIndex(x => x[0] === st) : -1; if (i >= 0) upcoming(r, i, 1); }  // 알림 켠 버스는 어느 화면에서든 시간 갱신
   renderTabs(); alarmBar();
   if (MAP.open) mapRefresh();
   if (LIVE.on && !LIVE.busy && Date.now() - LIVE.failAt > 20000 && ([...NEED.nodes].some(n => !fresh(LIVE.arr[n])) || [...NEED.routes].some(r => !fresh(LIVE.bus[r])))){
@@ -1851,10 +2007,11 @@ function tick(){
     el.setAttribute("stroke-dashoffset", (C * (1 - f)).toFixed(1));
   });
   checkAlarm();
-  if (LIVE.on && now - lastLive > pollGap() && (MAP.open || ["main", "eup", "sam", "gohome", "alerts"].includes(S.view))){ lastLive = now; liveRefresh(); }
+  if (S.view === "main" && !(new Date().getSeconds() % 30)) quietLocate();
+  if (LIVE.on && now - lastLive > pollGap() && (MAP.open || S.alarm || ["main", "eup", "sam", "gohome", "alerts"].includes(S.view))){ lastLive = now; liveRefresh(); }
 }
 const VIEWS = ["main", "eup", "sam", "gohome", "times", "alerts", "settings"];
-function resetHome(){ S.pos = null; S.homeSel = null; S.locErr = false; S.locating = false; }
+function resetHome(){ S.pos = null; S.pickOpen = null; S.homeSel = null; S.locErr = false; S.locating = false; }
 function nav(v, push){
   v = VIEWS.includes(v) ? v : "main";
   if (v === S.view && push !== false){ window.scrollTo({ top:0, behavior:"smooth" }); return; }
@@ -1864,11 +2021,11 @@ function nav(v, push){
   if (push !== false){ try { history.pushState({ v }, "", "#" + v); depth++; } catch (e) {} }
   render(true); window.scrollTo(0, 0);
   if (Date.now() - LIVE.lastOk > 10000) lastLive = 0;
-  if (v === "gohome" && !S.pos && !S.locating) locate();
+  if (v === "gohome" && !S.pos && !S.locating && !S.pickOpen) locate();
 }
 async function locate(){
   S.locating = true; S.locErr = false; S.homeSel = null; render();
-  const done = (pos, err) => { S.locating = false; if (pos){ S.pos = { lat:pos.lat, lng:pos.lng, src:"gps" }; S.locErr = false; } else S.locErr = err || true; render(true); lastLive = 0; };
+  const done = (pos, err) => { S.locating = false; if (pos){ S.pos = { lat:pos.lat, lng:pos.lng, src:"gps" }; GP.at = Date.now(); GP.lat = pos.lat; GP.lng = pos.lng; S.locErr = false; } else S.locErr = err || true; render(true); lastLive = 0; };
   if (NATIVE && plug("Geolocation")){
     const G = plug("Geolocation");
     try {
@@ -1907,12 +2064,15 @@ document.addEventListener("click", e => {
   const a = el.dataset.act, v = el.dataset.v;
   if (a === "go"){ if (el.dataset.sel && v === "eup") S.eupSel = el.dataset.sel; nav(v); }
   else if (a === "back"){ if (depth > 0){ try { history.back(); return; } catch (err) {} } nav("main", false); }
+  else if (a === "gofrom"){ const b = goBasis(); S.pos = { lat:b.lat, lng:b.lng, src:b.src, name:b.name }; S.homeSel = v || null; S.pickOpen = null; nav("gohome"); }
+  else if (a === "pickfrom"){ S.pos = null; S.homeSel = null; S.locErr = false; S.pickOpen = true; nav("gohome"); }
+  else if (a === "boards"){ S.boards = !S.boards; render(); }
   else if (a === "eupsel"){ S.eupSel = v; S.tlOpen = false; render(true); window.scrollTo({ top:0, behavior:"smooth" }); }
   else if (a === "homesel"){ S.homeSel = v; S.tlOpen = false; render(); }
   else if (a === "locate") locate();
   else if (a === "refresh"){ if (LIVE.on){ lastLive = Date.now(); liveRefresh(); render(); } }
-  else if (a === "place"){ const p = PLACES[+v]; S.pos = { lat:p.lat, lng:p.lng, src:"pick", name:p.name }; S.homeSel = null; S.locErr = false; render(true); window.scrollTo(0, 0); }
-  else if (a === "stopplace"){ const s = STOPS[v]; S.pos = { lat:s.lat, lng:s.lng, src:"pick", name:s.name + " 정류장" }; S.homeSel = null; S.locErr = false; render(true); window.scrollTo(0, 0); }
+  else if (a === "place"){ const p = PLACES[+v]; S.pos = { lat:p.lat, lng:p.lng, src:"pick", name:p.name }; keepFrom(); render(true); window.scrollTo(0, 0); }
+  else if (a === "stopplace"){ const s = STOPS[v]; S.pos = { lat:s.lat, lng:s.lng, src:"pick", name:s.name }; keepFrom(); render(true); window.scrollTo(0, 0); }
   else if (a === "route") openExternal(el.dataset.url);
   else if (a === "map") openMap({ stop:el.dataset.stop, rid:el.dataset.rid || null, from:+el.dataset.from, to:+el.dataset.to });
   else if (a === "mapclose"){ if (MAP.homeMode) homeMode(false); else closeMap(false); }
@@ -1932,7 +2092,7 @@ document.addEventListener("click", e => {
   else if (a === "toastclose") document.getElementById("toast").hidden = true;
   else if (a === "tt"){ S.tt = v; render(); }
   else if (a === "set"){ const k = el.dataset.k; SET[k] = k === "homeWalk" ? +v : v; saveSet(); applyLook(); render(); }
-  else if (a === "pickmode"){ SET.mode = v; saveSet(); applyLook(); onboarding(); render(true); }
+  else if (a === "pickmode"){ SET.mode = v; saveSet(); applyLook(); onboarding(); render(true); quietLocate(true); }
   else if (a === "voicetest"){ const gk2 = document.getElementById("gkey"); if (gk2){ SET.gKey = gk2.value.trim(); saveSet(); } speak("230번 버스가 10분 뒤에 와요. 삼정그린코아 정류장이에요.", true); }
   else if (a === "chimetest") chime(true);
   else if (a === "testalert"){
@@ -1953,8 +2113,9 @@ function onHide(){ S.hiddenAt = Date.now(); }
 function onShow(){
   if (S.hiddenAt && !S.extNav && Date.now() - S.hiddenAt > 60000 && S.view === "gohome") resetHome();
   S.extNav = false; S.hiddenAt = 0;
-  render(); if (S.alarm) wakeOn(); lastLive = 0;
+  render(); if (S.alarm) wakeOn(); lastLive = 0; quietLocate();
 }
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details.pick")) S.pickOpen = e.target.open; }, true);
 document.addEventListener("visibilitychange", () => { if (document.hidden) onHide(); else onShow(); });
 if (NATIVE && plug("App")){ try { plug("App").addListener("appStateChange", st => { if (st.isActive) onShow(); else onHide(); }); } catch (e) {} }
 if (window.BUS_HOSTED && !NATIVE && "serviceWorker" in navigator){ try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }
@@ -1969,6 +2130,7 @@ if (window.BUS_HOSTED && !NATIVE && "serviceWorker" in navigator){ try { navigat
   loadVoices().then(() => { if (S.view === "settings") render(); });
   if (S.view === "gohome") locate();
   if (tagoKey() || SET.proxy) liveInit(false).then(() => { lastLive = 0; render(); });
+  if (SET.mode) quietLocate(true);
   setInterval(tick, 1000);
 })();
 </script>
